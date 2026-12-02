@@ -90,3 +90,30 @@ def test_scenes_smonthly_and_static_remain_separate_by_track(tmp_path: Path) -> 
             tile, product_type="scenes", require_static=True,
             strict_static_reference=True,
         )
+
+
+@pytest.mark.parametrize("reference_kind", ["tile", "global", "absolute", "mapped"])
+def test_global_catalog_resolves_exact_static_reference(tmp_path: Path, reference_kind: str) -> None:
+    tile = "17AAA"
+    monthly = "smonthly_ASCENDING/zarr/monthly_TK18.zarr"
+    static = "static_ASCENDING/zarr/static_TK18.zarr"
+    _write_dynamic(tmp_path / tile / monthly)
+    _write_static(tmp_path / tile / static)
+    old_root = tmp_path / "previous-location"
+    references = {
+        "tile": monthly,
+        "global": f"{tile}/{monthly}",
+        "absolute": str(tmp_path / tile / monthly),
+        "mapped": str(old_root / tile / monthly),
+    }
+    rows = [
+        _row(tile, "smonthly", f"{tile}/{monthly}", 18, item="monthly-18"),
+        _row(tile, "static", f"{tile}/{static}", 18, item="static-18", reference=references[reference_kind]),
+    ]
+    pq.write_table(pa.Table.from_pylist(rows), tmp_path / "catalog.parquet")
+
+    resolver = S1GRiTSResolver(tmp_path, root_map={old_root: tmp_path} if reference_kind == "mapped" else None)
+    pair, = resolver.tracks(tile, require_static=True, strict_static_reference=True)
+    assert pair.static_match == "reference"
+    assert pair.dynamic.zarr_path == (tmp_path / tile / monthly).resolve()
+    assert pair.static.zarr_path == (tmp_path / tile / static).resolve()

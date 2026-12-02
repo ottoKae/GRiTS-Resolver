@@ -2,7 +2,7 @@ from .runtime import configure_gdal_data
 
 configure_gdal_data()
 
-__version__ = "0.3.1rc1"
+__version__ = "0.4.0rc1"
 
 from .catalog import CatalogConsistencyError, CatalogEntry, load_catalog
 from .provenance import ProvenanceView

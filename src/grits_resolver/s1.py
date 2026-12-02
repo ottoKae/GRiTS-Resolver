@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from affine import Affine
 
-from .catalog import CatalogConsistencyError, CatalogEntry, load_catalog
+from .catalog import CatalogConsistencyError, CatalogEntry, load_catalog, resolve_asset_path
 from .provenance import ProvenanceView
 from .spatial import TargetWindow, open_dataset
 
@@ -35,11 +35,26 @@ class S1TrackPair:
         return self.dynamic.track_key
 
 
-def _reference_path(entry: CatalogEntry) -> str | None:
+def _reference_path(entry: CatalogEntry, dataset_root: Path, *, root_map=None) -> Path | None:
     value = entry.row.get("reference_zarr_path")
     if not value:
         return None
-    return Path(str(value)).as_posix().lower()
+    return resolve_asset_path(dataset_root, entry.tile_id, str(value), root_map=root_map)
+
+
+def unique_products(entries: list[CatalogEntry]) -> list[CatalogEntry]:
+    """Collapse acquisition-level catalog rows to unique Zarr products."""
+    unique: dict[tuple[Path, str | None], CatalogEntry] = {}
+    for entry in entries:
+        key = (entry.zarr_path, entry.zarr_group)
+        previous = unique.get(key)
+        if previous is not None:
+            fields = ("tile_id", "product_type", "grid_id", "crs", "transform", "width", "height")
+            if any(getattr(previous, field) != getattr(entry, field) for field in fields):
+                raise CatalogConsistencyError(f"Conflicting catalog rows for {entry.zarr_path}")
+        else:
+            unique[key] = entry
+    return sorted(unique.values(), key=lambda entry: entry.zarr_path.name)
 
 
 class S1GRiTSResolver:
@@ -54,6 +69,7 @@ class S1GRiTSResolver:
                  metadata_root: str | Path | None = None,
                  require_provenance: bool = False, root_map=None):
         self.root = Path(dataset_root).resolve()
+        self._root_map = root_map
         self.provenance = ProvenanceView(self.root, metadata_root=metadata_root, required=require_provenance)
         self.entries = load_catalog(self.root, "sentinel-1", root_map=root_map)
         self.monthly = self._unique([e for e in self.entries if e.product_type == "smonthly"])
@@ -80,7 +96,7 @@ class S1GRiTSResolver:
                 dataset.close()
         # A static product must name the exact monthly store it describes.
         for static in self.static:
-            if not _reference_path(static):
+            if not _reference_path(static, self.root, root_map=self._root_map):
                 raise CatalogConsistencyError(
                     f"Static product lacks reference_zarr_path: {static.zarr_path}"
                 )
@@ -88,20 +104,7 @@ class S1GRiTSResolver:
     def tiles(self) -> list[str]:
         return sorted({entry.tile_id for entry in [*self.monthly, *self.scenes, *self.static]})
 
-    @staticmethod
-    def _unique(entries: list[CatalogEntry]) -> list[CatalogEntry]:
-        """Collapse acquisition-level catalog rows to unique Zarr products."""
-        unique: dict[tuple[Path, str | None], CatalogEntry] = {}
-        for entry in entries:
-            key = (entry.zarr_path, entry.zarr_group)
-            previous = unique.get(key)
-            if previous is not None:
-                fields = ("tile_id", "product_type", "grid_id", "crs", "transform", "width", "height")
-                if any(getattr(previous, field) != getattr(entry, field) for field in fields):
-                    raise CatalogConsistencyError(f"Conflicting catalog rows for {entry.zarr_path}")
-            else:
-                unique[key] = entry
-        return sorted(unique.values(), key=lambda entry: entry.zarr_path.name)
+    _unique = staticmethod(unique_products)
 
     def product_tracks(self, tile_id: str, product_type: str) -> list[CatalogEntry]:
         """Return every unique per-track store for scenes, smonthly, or static."""
@@ -123,14 +126,10 @@ class S1GRiTSResolver:
         dynamic_entries = self.product_tracks(tile_id, product_type)
         pairs: list[S1TrackPair] = []
         for entry in dynamic_entries:
-            relative_candidates = {
-                entry.zarr_path.as_posix().lower(),
-                Path(str(entry.row.get("zarr_path"))).as_posix().lower(),
-            }
             exact = [
                 static for static in self.static
                 if static.tile_id == entry.tile_id
-                and _reference_path(static) in relative_candidates
+                and _reference_path(static, self.root, root_map=self._root_map) == entry.zarr_path
             ]
             geometric = [
                 static for static in self.static

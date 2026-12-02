@@ -1,9 +1,12 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Literal
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
+
+if TYPE_CHECKING:
+    from .catalog import CatalogEntry
 
 
 JoinMethod = Literal["exact", "nearest", "backward", "forward"]
@@ -16,6 +19,8 @@ class TemporalMatch:
     left_time: np.datetime64
     right_time: np.datetime64 | None
     delta: np.timedelta64 | None
+    s1_entry: CatalogEntry | None = field(default=None, compare=False, repr=False)
+    s2_entry: CatalogEntry | None = field(default=None, compare=False, repr=False)
 
 
 def join_times(
@@ -25,9 +30,11 @@ def join_times(
     method: JoinMethod = "nearest",
     tolerance: np.timedelta64 | None = None,
 ) -> list[TemporalMatch]:
+    if method not in {"exact", "nearest", "backward", "forward"}:
+        raise ValueError("method must be exact, nearest, backward, or forward")
     left_ns = np.asarray(left).astype("datetime64[ns]")
     right_ns = np.asarray(right).astype("datetime64[ns]")
-    order = np.argsort(right_ns)
+    order = np.argsort(right_ns, kind="stable")
     sorted_right = right_ns[order]
     matches: list[TemporalMatch] = []
     for left_index, timestamp in enumerate(left_ns):

@@ -1,6 +1,12 @@
 # GRiTS-Resolver
 
-## 0.3.1rc1 candidate: processing evidence and safe reloads
+## 0.4.0rc1 candidate: S1/S2 product and scene alignment
+
+Read current S1 per-month catalogs and historical store summaries, select scene
+or monthly targets explicitly, and read one S2 scene across native 10/20/60 m
+groups onto that target. Temporal matches preserve source identities and original
+group indices. `same_month` is separate from UTC nearest-time matching.
+See the [alignment guide](docs/S1_S2_ALIGNMENT_ZH.md) for selection rules and examples.
 
 Read provenance release v1/v2 with `ProvenanceView` or the existing S1/MultiSensor
 resolvers. Explanations bind historical statements and numeric receipts to the
@@ -10,7 +16,8 @@ See the [reading and relocation guide](docs/PROVENANCE_READING_ZH.md).
 
 The candidate also validates independent SCL pairing, preserves scene identity
 and raw optical DN, and keeps valid zero cloud probability inside SCL coverage.
-Use Python 3.12 and the matching S1-GRiTS 3.0.1rc1 candidate. Existing historical
+Use Python 3.12. Producer-contract tests use S1-GRiTS 4.0.0 (`b645ebe`) and
+S2-GRiTS 0.2.0 (`41f904c`), pinned in the test workflow. Existing historical
 archives do not need republication merely to upgrade the reader. Concurrent
 writing/reading and full-year incremental production are not accepted workloads.
 
@@ -102,7 +109,7 @@ geometry-correct RTC-STATIC companion. Pairing first uses the exact
 ```python
 from grits_resolver import S1GRiTSResolver
 
-root = r"D:\QGIS\s1grits-dataset\Ecuador_Datasets\Dong_11tiles_nospeckel_smonthly_blockwise_onlyTK"
+root = "data/s1"
 resolver = S1GRiTSResolver(root)
 pairs = resolver.tracks("17MNT", product_type="smonthly", require_static=True)
 
@@ -161,8 +168,9 @@ calendar mask.
 
 ## S1/S2 virtual cube
 
-`MultiSensorResolver` aligns selected S2 windows to an S1 30 m target grid and
-supports explicit `exact`, `nearest`, `backward`, and `forward` time joins.
+`MultiSensorResolver` aligns selected S2 windows to an explicit S1 grid, including
+10 m and 30 m scene or monthly products. Equal MGRS IDs do not imply equal extent,
+origin or pixel alignment. Source stores remain on their original grids.
 
 ```python
 import numpy as np
@@ -171,13 +179,37 @@ from grits_resolver.spatial import TargetWindow
 
 resolver = MultiSensorResolver(s1_root, s2_root)
 matches = resolver.time_join(
-    "17MPU", method="nearest", tolerance=np.timedelta64(20, "D")
+    "17MPU", s1_track=18, s2_track=32, method="same_month",
 )
-nir = resolver.read_s2_on_s1(
-    "17MPU", "nir_narrow", s2_time_index=0,
+match = next(m for m in matches if m.right_index is not None)
+bands = resolver.read_s2_variables_on_s1(
+    "17MPU", ["blue", "green", "red", "nir_narrow", "swir_1", "swir_2"],
+    s2_item_id=match.s2_entry.row["item_id"],
+    s2_collection=match.s2_entry.row["source_collection"],
+    target_entry=match.s1_entry,
     window=TargetWindow(1300, 2200, 256, 256),
 )
 ```
 
-All operations are lazy or windowed and do not modify source catalogs or Zarr
-stores.
+Choose track IDs and a window that exist in your archive. An ambiguous store or
+reverse join with equal-time candidates requires explicit selection. Each native
+group uses its own scene index; returned optical values remain raw DN. Apply the
+selected source's scale/offset explicitly when physical reflectance is needed.
+
+`exact`, `nearest`, `backward`, and `forward` compare UTC labels. Set a tolerance
+for nearest-time use; the Python API retains its historical unlimited default.
+For S1 scenes use `s1_product_type="scenes"`. For monthly comparisons,
+`same_month` maps each selected S2 scene to the S1 product in the same calendar
+month; use `left="s2"` and omit tolerance. It does not composite or fill gaps.
+Unmatched observations keep `right_index=None` and the absent side's entry is
+`None`. `delta` remains the actual difference between stored representative times.
+
+With automatic native groups, `s2_time_index` refers to the 20 m reference axis;
+with an explicit `resolution_group` it refers to that group's axis. Prefer
+`s2_item_id` for cross-group reads. A missing band fails explicitly, without
+substituting another scene. Independent SCL companions retain their own identity
+and coverage checks; SCL coverage is not a clear-sky decision.
+
+Operations are windowed and do not modify source catalogs or Zarr stores. This
+candidate does not publish `OpticalDailyResolver`, a GUI, or generic adapters for
+S1 point/region/virtual-view products.

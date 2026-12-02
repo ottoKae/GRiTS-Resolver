@@ -1,7 +1,7 @@
 name: Tests
 on:
   push:
-    branches: [main]
+    branches: [main, fix/s1-s2-alignment]
   pull_request:
 permissions:
   contents: read
@@ -21,6 +21,11 @@ jobs:
           cache: pip
       - run: |
           python -m pip install --only-binary=:all: -e ".[dev]"
+      - name: Install pinned producers for contract tests
+        run: |
+          python -m pip install "s2grits @ git+https://github.com/ottoKae/S2-GRiTS.git@41f904c5448d7c94bd1d36403c56702411176ddc"
+          python -m pip install --no-deps "s1grits @ git+https://github.com/ottoKae/S1-GRiTS.git@b645ebeeff13eadb148ccaa0c0ec2b4583a4d9e8"
+          python -c "from s1grits.canonical_catalog_schema import normalize_catalog_record; from s2grits.zarr_writer import append_item_to_native_zarr"
       - run: |
           python -c "from pathlib import Path; Path('.test-tmp').mkdir(exist_ok=True)"
           python -m pytest tests -q -p no:cacheprovider --basetemp .test-tmp/ci

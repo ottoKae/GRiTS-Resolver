@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0rc1 — 2026-12-03 (candidate)
+
+- Validate S1 acquisition/month rows against their Zarr time axis while retaining
+  whole-store catalog summaries; enumerate each track product once.
+- Resolve Static references with the same tile/global/root-map rules as data paths.
+- Select S1 scenes or monthly products by track, store, item, direction, grid and
+  processing signature; accept an explicit S1 target entry for optical reads.
+- Read the same S2 item across native resolution groups using independent indices.
+- Apply S2 track/item/collection selection to time joins, retain source entries and
+  original indices, and reject ambiguous equal-time reverse matches.
+- Add explicit same-calendar-month matching without changing UTC join semantics.
+- Run producer-contract regressions against pinned public S1/S2 source versions.
+
 ## 0.3.1rc1 — 2026-10-28 (candidate)
 
 - Read provenance release v1/v2 and explain exact output/generation evidence.
