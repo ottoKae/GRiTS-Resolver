@@ -1,215 +1,197 @@
-# GRiTS-Resolver
+<p align="center">
+  <img src="assets/grits-data-cubes.svg" width="313" alt="GRiTS Data Cubes">
+</p>
+<p align="center">
+  <strong>Track one place over time with satellite, weather and field data.</strong><br>
+  <em>Gridded Time Series · Local data cubes</em>
+</p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong>English</strong></p>
 
-## 0.4.0rc1 candidate: S1/S2 product and scene alignment
+<p align="center"><a href="#shenzhen-bay-time-series">Shenzhen Bay</a> · <a href="#choose-a-data-tool">12 tools</a> · <a href="#quick-start">Quick start</a></p>
 
-Read current S1 per-month catalogs and historical store summaries, select scene
-or monthly targets explicitly, and read one S2 scene across native 10/20/60 m
-groups onto that target. Temporal matches preserve source identities and original
-group indices. `same_month` is separate from UTC nearest-time matching.
-See the [alignment guide](docs/S1_S2_ALIGNMENT_ZH.md) for selection rules and examples.
+---
 
-Read provenance release v1/v2 with `ProvenanceView` or the existing S1/MultiSensor
-resolvers. Explanations bind historical statements and numeric receipts to the
-selected output generation. Pending writes, changed releases and invalid scopes
-are rejected; reopen after production completes. This does not alter pixel units.
-See the [reading and relocation guide](docs/PROVENANCE_READING_ZH.md).
+🛰️ The **[GRiTS Data Cubes](#choose-a-data-tool)** series organizes local observations by place and time.<br>
+📦 **[GRiTS-Resolver](#grits-resolver)** reads and aligns Sentinel-1 and Sentinel-2 cubes.
 
-The candidate also validates independent SCL pairing, preserves scene identity
-and raw optical DN, and keeps valid zero cloud probability inside SCL coverage.
-Use Python 3.12. Producer-contract tests use S1-GRiTS 4.0.0 (`b645ebe`) and
-S2-GRiTS 0.2.0 (`41f904c`), pinned in the test workflow. Existing historical
-archives do not need republication merely to upgrade the reader. Concurrent
-writing/reading and full-year incremental production are not accepted workloads.
+## Shenzhen Bay time series
 
-```text
-S1-GRiTS ── produces ──┐
-                       ├── catalog + Zarr ──> GRiTS-Resolver ──> applications / models
-S2-GRiTS ── produces ──┘
+How does the same **270 m × 270 m** patch look across nine years? Sentinel-2 records individual dates, Sentinel-1 tracks monthly backscatter, and AlphaEarth summarizes each year.
+
+<p align="center">
+  <a href="assets/shenzhen-bay.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/shenzhen-bay-mobile.png">
+      <img src="assets/shenzhen-bay.png" width="100%" alt="The same 270 m square in Shenzhen Bay, 2017–2025. NDVI on 58 dates, VV and VH in 105 months and nine years of embedding similarity.">
+    </picture>
+  </a>
+</p>
+
+**Legend**　The white box marks the same ground area in each map. Rings mark the corresponding dates. Green dots show NDVI, blue and orange lines show VV and VH in dB, and purple bars compare each annual embedding to 2017.
+
+Of the local observations selected for 2017–2025, **58 optical dates, 105 radar months and 9 years of embeddings** passed screening. AEF-GRiTS supplies the annual vectors separately.
+
+[Observation calendar](docs/SHENZHEN.md) · [Window and map settings](docs/SHENZHEN.md#locate-the-window) · [Full size](assets/shenzhen-bay.png) · [Mobile](assets/shenzhen-bay-mobile.png)
+
+Contains modified Copernicus Sentinel data 2017–2025. Radar processing by NASA OPERA. The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. [Data credits and terms](docs/SHENZHEN.md#credits)
+
+## Choose a data tool
+
+Each of the 12 tools works on its own. Choose a variable, time scale and spatial unit, then follow the project link for access requirements and examples.
+
+[Imagery](#surface-imagery) · [Environment](#temperature-and-environment) · [Land features](#phenology-height-and-embeddings)
+
+### Surface imagery
+
+| Tool and task | Data, grid and access |
+| --- | --- |
+| [S1-GRiTS](https://github.com/ottoKae/S1-GRiTS/blob/main/README.md)<br>Radar | Group OPERA RTC-S1 by MGRS tile and track. Read scene or monthly VV and VH from Zarr. Public ASF access. |
+| [S2-GRiTS](https://github.com/ottoKae/S2-GRiTS/blob/main/README.md)<br>Multispectral scenes | Sentinel-2 L2A by MGRS tile. Keep 10, 20 and 60 m groups and SCL in Zarr. Earth Search needs no login. |
+| [LandSat-GRiTS](https://github.com/ottoKae/LandSat-GRiTS/blob/main/README.md)<br>Long image records | Archive Landsat scenes in Zarr by MGRS extent. Distinguish 60 m MSS L1 from 30 m multispectral L2. Planetary Computer is available. Optional AWS access may incur fees. |
+| [HLS-GRiTS](https://github.com/ottoKae/HLS-GRiTS/blob/main/README.md)<br>Harmonized optical data | NASA HLS L30 and S30 harmonize Landsat and Sentinel-2 at 30 m. Read MGRS scenes or monthly composites as GeoTIFF or Zarr. Earthdata Login required. |
+| [PS-GRiTS](https://github.com/ottoKae/PS-GRiTS/blob/main/README_EN.md)<br>PlanetScope | Archive PSScene TIFFs by acquisition and Basemaps by period and native quad. Planet credentials are required. Check licenses and quotas. |
+
+### Temperature and environment
+
+| Tool and task | Data, grid and access |
+| --- | --- |
+| [S3-GRiTS](https://github.com/ottoKae/S3-GRiTS/blob/main/README.md)<br>Surface temperature | Track Sentinel-3 SLSTR by pass. Keep ~1 km swath records in Parquet and 0.01° target cells in Zarr. Anonymous Planetary Computer downloads. |
+| [ERA5-GRiTS](https://github.com/ottoKae/ERA5-GRiTS/blob/main/README_EN.md)<br>Hourly weather | Read ERA5 reanalysis from NSF NCAR GDEX at 0.25° in Zarr. Query 2 m air temperature or wind by UTC hour. No CDS account required. |
+| [NTL-GRiTS](https://github.com/ottoKae/NTL-GRiTS/blob/main/README.md)<br>Nighttime lights | Keep NASA Black Marble A1–A4 on the native 15″ grid in Zarr. Choose daily at-sensor or corrected radiance, monthly or annual composites. Earthdata Login for downloads. |
+| [S5P-GRiTS](https://github.com/ottoKae/S5P-GRiTS/blob/main/README.md)<br>Atmosphere and clouds | Archive Sentinel-5P L3 passes as 1° windows in Zarr with 0.01° sampling. NO₂, SO₂, CO, absorbing aerosol index and cloud fraction. Requires an authorized Earth Engine project. |
+
+### Phenology, height and embeddings
+
+| Tool and task | Data, grid and access |
+| --- | --- |
+| [PhenoCam-GRiTS](https://github.com/ottoKae/PhenoCam-GRiTS/blob/main/README.md)<br>Ground phenology | Follow daily greenness by site, camera view and ROI. Link photos and masks. Network is open. Protected ORNL files require Earthdata Login. |
+| [LiDAR-GRiTS](https://github.com/ottoKae/LiDAR-GRiTS/blob/main/README.md)<br>Canopy and terrain | Select by MGRS. Keep GEDI footprints, ATL08 segments and GLAS shots in annual GeoParquet. Public CMR search, Earthdata Login for downloads. |
+| [AEF-GRiTS](https://github.com/ottoKae/AEF-GRiTS/blob/main/README.md)<br>Surface features | Google Satellite Embedding V1 encodes 64 features per 10 m UTM pixel per year. Use Parquet points or Zarr and GeoTIFF grids. Requires an authorized Earth Engine project for retrieval. |
+
+---
+
+## GRiTS-Resolver
+
+<p align="center"><img src="assets/logo.svg" width="146" alt="GRiTS-Resolver"></p>
+
+<p align="center">
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" width="95" alt="Python 3.12"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/mode-read--only-117971" width="100" alt="read-only"></a>
+  <a href="#data-cube-structure"><img src="https://img.shields.io/badge/MGRS-355977" width="49" alt="MGRS"></a>
+</p>
+<p align="center">
+  <a href="#data-products-and-bands"><img src="https://img.shields.io/badge/Parquet-117971" width="56" alt="Parquet"></a>
+  <a href="#data-cube-structure"><img src="https://img.shields.io/badge/Zarr-v3-117971" width="61" alt="Zarr v3"></a>
+  <a href="#usage-examples"><img src="https://img.shields.io/badge/xarray-355977" width="52" alt="xarray"></a>
+</p>
+
+This repository hosts the series guide and **GRiTS-Resolver 0.4.0rc1**. The Python package reads windows from compatible S1 and S2 catalogs and Zarr stores, preserving tracks, scene identities, time offsets and quality flags. Other products use their own readers.
+
+[Try offline](#quick-start) · [Radar window](#usage-examples) · [Align S1 and S2](docs/READING.md#virtual-reads) · [AI Agent](#ai-agent)
+
+## Data products and bands
+
+| Field | Meaning and units |
+| --- | --- |
+| `VV_dB`, `VH_dB` | Co- and cross-polarised radar backscatter in dB. `n_obs` counts observations. |
+| S1 `static` | Incidence angles, layover and shadow, looks and RTC factors. [Six fields in order](docs/READING.md#radar-tracks) |
+| S2 B02–B04, B08 | Blue, green, red and broad NIR at 10 m. Use the scene’s scale and offset to convert DN to reflectance. |
+| S2 B05–B07, B8A, B11, B12 | Red edge, narrow NIR and two SWIR bands at 20 m. B01 (coastal aerosol) and B09 (water vapour) are 60 m where present. |
+| S2 `scl` | Scene classes at 20 m. Class 0 has no coverage. Cloud probability can be 0% and uses 255 for missing coverage. |
+
+## Data cube structure
+
+**Target grid reference**　For Shenzhen Bay, start on the native 10 m AlphaEarth grid in UTM zone 49N (`EPSG:32649`). The MGRS code `49QHE` selects the tile. Its grid transform places the sample.
+
+<p align="center">
+  <a href="assets/native-windows.svg">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/native-windows-mobile.svg">
+      <img src="assets/native-windows.svg" width="100%" alt="One footprint covers 27 × 27 cells at 10 m or 9 × 9 cells at 30 m. Each source keeps its time labels and quality mask.">
+    </picture>
+  </a>
+</p>
+
+The same bounds span **27 × 27** S2 and AEF cells or **9 × 9** S1 cells. The sample keeps these grids and their independent time axes. Only the 20 m SCL classes are sampled onto the optical 10 m grid by nearest neighbour.
+
+For a pixel-by-pixel comparison on a single grid, select an S1 track as the target instead. [Virtual reads](docs/READING.md#virtual-reads) align an S2 window on demand. Source Parquet catalogues and Zarr arrays stay unchanged. Reopen the reader after an archive update.
+
+## Data quality and time series
+
+Each point in the Shenzhen Bay figure is the median of valid cells in the patch. This example requires at least 80% valid cells per observation. Choose a threshold for your own use case.
+
+- **By scene**　58 of 72 optical dates passed. Screen with SCL and compute per-pixel NDVI from calibrated B08 and B04.
+- **By month**　Of 108 calendar months, 106 have ascending TK11 records and 105 passed. July 2024 and June 2025 have no local records. February 2025 has a record with zero valid cells. The lines break at all three gaps.
+- **By year**　All nine years have 64-component vectors paired with 2017 at the same pixels. The median cosine similarity in 2025 was **0.624**. This score cannot tell us the probability of surface change.
+
+[Check the numbers and thresholds](docs/SHENZHEN.md#recover-the-numbers) · [Quality, time and provenance](docs/READING.md)
+
+<a name="installation"></a>
+
+## Quick start
+
+Use **Python 3.12** in a fresh environment at the repository root. Installation may fetch dependencies. The following date match runs offline without data, login or output files.
+
+```sh
+python -m pip install .
+grits-resolver --help
 ```
 
-S1-GRiTS and S2-GRiTS are data producers. GRiTS-Resolver is the independent,
-read-only consumer layer that discovers product instances, preserves sensor
-and track identity, pairs related products, joins calendars, and performs
-windowed spatial alignment for downstream applications.
-
-Read-only resolvers for S1-GRiTS and S2-GRiTS canonical Parquet catalogs and
-Zarr stores. Data production remains the responsibility of S1-GRiTS and
-S2-GRiTS.
-
-## Independent S2 quality companion
-
-An optional `s2_quality_root` enables read-only pairing with an independent,
-published SCL companion produced by S2-GRiTS `backfill_quality`:
-
-```python
-from grits_resolver import MultiSensorResolver
-
-resolver = MultiSensorResolver(s1_root, s2_root, s2_quality_root=quality_root)
-pair = resolver.s2_scene_quality(tile_id="17MPU", item_id=selected_item_id)
-quality = resolver.read_s2_quality_on_s1(pair, window=target_window)
-# quality: scl (uint8), quality_valid (bool), quality_available, reason
-```
-
-The three native groups have independent scene indices: spectral 10 m,
-spectral 20 m and quality 20 m. Full scene identity, UTC, publication hashes,
-accepted receipts and 20 m grid agreement are validated once at load; window
-reads reuse those indices. A changed publication requires a new resolver.
-Active or inconsistent publications are rejected; hot loading is unsupported.
-
-Missing quality raises by default. Request `allow_missing=True` when creating
-the pair to receive an explicit unavailable result instead. SCL zero stays
-`uint8(0)` and has invalid quality coverage; an observed cloud retains its
-class and valid coverage. Coverage is separate from a clear-sky decision.
-SCL uses nearest-neighbour resampling in single and bulk reads; explicit
-bilinear requests are rejected. Consolidated metadata and automatic fill-value
-masking are disabled for this raw quality path. This API performs no cloud
-masking, compositing, downloads or cleanup. The optional companion path is
-tested with the producer's pinned Zarr/xarray/numcodecs environment.
-
-The Ecuador frozen backfill is complete: 2,430 scenes across 39 tiles.
-The producer's optional pipeline also passed a one-scene real download and
-full-pixel comparison on 2026-10-14. See the public
-[SCL usage guide](https://github.com/ottoKae/S2-GRiTS/blob/main/docs/SCL_USAGE_ZH.md)
-for the environment lock, independent-store configuration and reading examples.
-Operational reports and datasets are local evidence, not package dependencies.
-
-## Installation
-
-Offline tests use generated fixtures. Historical Ecuador data tests are skipped
-unless `GRITS_TEST_S1_ROOT` (the expected 11-tile multitrack fixture) and, for
-17MPU optical pairing, `GRITS_TEST_S2_ROOT` are explicitly provided. These tests
-check specific historical fixtures, not arbitrary datasets. Use a dedicated
-pytest `--basetemp` directory and `-p no:cacheprovider`.
-
-```powershell
-conda env create -f environment.yml
-conda activate py312_grits_resolver
-python -m pip install -e . --no-build-isolation
-```
-
-## S1 track semantics
-
-An MGRS tile may contain multiple Sentinel-1 tracks for `scenes`, `smonthly`,
-and `static`. The resolver never silently collapses them. Product instances
-are deduplicated by Zarr store, while their track identity is preserved by the
-catalogue `geometry_group_id`.
-
-```python
-monthly = resolver.product_tracks("17MNT", "smonthly")
-scenes = resolver.product_tracks("17MNT", "scenes")
-static = resolver.product_tracks("17MNT", "static")
-```
-
-For a dynamic product, `tracks()` returns every track together with the
-geometry-correct RTC-STATIC companion. Pairing first uses the exact
-`reference_zarr_path`; when one static product is shared by `scenes` and
-`smonthly`, the other dynamic product is paired using the common
-`geometry_group_id` and `grid_id`.
-
-```python
-from grits_resolver import S1GRiTSResolver
-
-root = "data/s1"
-resolver = S1GRiTSResolver(root)
-pairs = resolver.tracks("17MNT", product_type="smonthly", require_static=True)
-
-assert len(pairs) == 2                 # TK18 and TK91
-for pair in pairs:
-    print(pair.monthly.zarr_path)
-    print(pair.static.zarr_path)
-```
-
-Scene stores use the same non-collapsing rule:
-
-```python
-scene_pairs = resolver.tracks(
-    "17MNT", product_type="scenes", require_static=True,
-)
-```
-
-For same-coordinate cross-track diagnostics, read every pair independently.
-Because the monthly and static products share `grid_id`, transform and shape,
-the same row/column denotes the same ground grid cell:
-
-```python
-row, col = 2000, 3000
-observations = []
-for pair in pairs:
-    sar, valid, months = resolver.read_monthly(pair, row, col, patch_size=9)
-    static, static_valid = resolver.read_static(pair, row, col, patch_size=9)
-    observations.append((sar, valid, months, static, static_valid))
-
-common = resolver.common_months(observations[0][2], observations[1][2])
-```
-
-The complete paired operation is available directly:
-
-```python
-paired = resolver.read_common_pair("17MNT", row=2000, col=3000, patch_size=9)
-# paired["sar"]          -> two [2, common_time, 9, 9] arrays
-# paired["common_valid"] -> one shared [common_time, 9, 9] mask
-# paired["static"]       -> two [6, 9, 9] arrays
-```
-
-`sar` has shape `[2,time,9,9]`, `valid` has shape `[time,9,9]`, and
-`static` has shape `[6,9,9]` in this order:
-
-1. `local_inc_angle`
-2. `inc_angle`
-3. `ls_map`
-4. `number_of_looks`
-5. `rtc_anf_beta0`
-6. `rtc_anf_sigma0`
-
-The resolver does not combine months from different tracks. A downstream
-best-track workflow may explicitly rank complete tracks, while a causal
-cross-track experiment must retain all tracks and impose its own common-valid
-calendar mask.
-
-## S1/S2 virtual cube
-
-`MultiSensorResolver` aligns selected S2 windows to an explicit S1 grid, including
-10 m and 30 m scene or monthly products. Equal MGRS IDs do not imply equal extent,
-origin or pixel alignment. Source stores remain on their original grids.
+Try these **synthetic dates** in Python.
 
 ```python
 import numpy as np
-from grits_resolver import MultiSensorResolver
-from grits_resolver.spatial import TargetWindow
+from grits_resolver import join_times
 
-resolver = MultiSensorResolver(s1_root, s2_root)
-matches = resolver.time_join(
-    "17MPU", s1_track=18, s2_track=32, method="same_month",
-)
-match = next(m for m in matches if m.right_index is not None)
-bands = resolver.read_s2_variables_on_s1(
-    "17MPU", ["blue", "green", "red", "nir_narrow", "swir_1", "swir_2"],
-    s2_item_id=match.s2_entry.row["item_id"],
-    s2_collection=match.s2_entry.row["source_collection"],
-    target_entry=match.s1_entry,
-    window=TargetWindow(1300, 2200, 256, 256),
-)
+left = np.array(["2025-01-04", "2025-02-20", "2025-03-08"], dtype="datetime64[D]")
+right = np.array(["2025-01-02", "2025-02-06", "2025-03-10"], dtype="datetime64[D]")
+pairs = join_times(left, right, method="nearest", tolerance=np.timedelta64(5, "D"))
+print([m.right_index for m in pairs])
 ```
 
-Choose track IDs and a window that exist in your archive. An ambiguous store or
-reverse join with equal-time candidates requires explicit selection. Each native
-group uses its own scene index; returned optical values remain raw DN. Apply the
-selected source's scale/offset explicitly when physical reflectance is needed.
+The output is `[0, None, 2]`. The nearest February observation falls outside the five-day window. The left-hand date stays in the result.
 
-`exact`, `nearest`, `backward`, and `forward` compare UTC labels. Set a tolerance
-for nearest-time use; the Python API retains its historical unlimited default.
-For S1 scenes use `s1_product_type="scenes"`. For monthly comparisons,
-`same_month` maps each selected S2 scene to the S1 product in the same calendar
-month; use `left="s2"` and omit tolerance. It does not composite or fill gaps.
-Unmatched observations keep `right_index=None` and the absent side's entry is
-`None`. `delta` remains the actual difference between stored representative times.
+## Usage examples
 
-With automatic native groups, `s2_time_index` refers to the 20 m reference axis;
-with an explicit `resolution_group` it refers to that group's axis. Prefer
-`s2_item_id` for cross-group reads. A missing band fails explicitly, without
-substituting another scene. Independent SCL companions retain their own identity
-and coverage checks; SCL coverage is not a clear-sky decision.
+**Check the time offset.** In the same session, subtract each left date from its match.
 
-Operations are windowed and do not modify source catalogs or Zarr stores. This
-candidate does not publish `OpticalDailyResolver`, a GUI, or generic adapters for
-S1 point/region/virtual-view products.
+```python
+day = np.timedelta64(1, "D")
+print([None if m.delta is None else int(m.delta / day) for m in pairs])
+```
+
+`[-2, None, 2]` means two days earlier, unmatched and two days later. Choose `backward` when a future observation would be inappropriate.
+
+**Recover the December 2025 radar point.** Set `GRITS_S1` to the S1 archive directory containing `catalog.parquet`. The row and column below are specific to this grid.
+
+```python
+import os
+import numpy as np
+from grits_resolver import S1GRiTSResolver
+
+reader = S1GRiTSResolver(os.environ["GRITS_S1"])
+tracks = reader.tracks("49QHE", product_type="smonthly")
+track, = (p for p in tracks if p.track_key == "49QHE_ASCENDING_TK11")
+sar, valid, months = reader.read_monthly(track, 1201, 995, patch_size=9)
+i, = np.flatnonzero(months == "2025-12")
+keep = valid[i]
+if keep.sum() >= 65:
+    vv, vh = np.median(sar[:, i][:, keep], axis=1)
+    print(int(keep.sum()), f"{vv:.2f}", f"{vh:.2f}")
+else:
+    print(int(keep.sum()), None, None)
+```
+
+The output `81 0.43 -8.95` gives the valid count and median VV and VH in dB. The reader fills invalid positions with zeros, so apply the mask before computing statistics.
+
+## AI Agent
+
+An agent with access to local Python and permission to read the archive can run the same examples.
+
+> Read tile 49QHE on ascending track TK11 for December 2025. Use a 9 × 9 patch centred at row 1201, column 995. Report the track, month, valid count and median VV and VH in dB. If fewer than 65 cells pass, return the count and leave the medians empty. If the archive is unavailable, report the missing input. Work offline and leave the files unchanged.
+
+## Documentation and citation
+
+- [Reading guide](docs/READING.md) · [Environment](environment.yml) · [Changelog](CHANGELOG.md)
+- Technical notes in Chinese cover [scene alignment](docs/S1_S2_ALIGNMENT_ZH.md), [cross-tile quality](docs/CROSS_TILE_QUALITY_20261016_ZH.md) and [provenance and relocation](docs/PROVENANCE_READING_ZH.md).
+- [Shenzhen Bay data credits](docs/SHENZHEN.md#credits). Cite the reader version, input collections, grid, track, dates and screening criteria. Each project has its own terms. [This package](pyproject.toml) has no declared software license.
