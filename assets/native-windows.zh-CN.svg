@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 500" width="1010" height="500" role="img" aria-labelledby="ttl description">
+<title id="ttl">一个窗口，三套时间轴</title><desc id="description">以 49QHE 的年度网格界定 270 米方窗，分别读取三源原生像元。</desc>
+<rect x="0" y="0" width="1010" height="500" rx="0" fill="#f6f9fc" stroke="none" stroke-width="1" />
+<rect x="0.8" y="0.8" width="1008.4" height="498.4" rx="0" fill="none" stroke="#bed2e2" stroke-width="1.6" />
+<text x="27" y="42" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="22" font-weight="700" text-anchor="start" >参考窗口</text>
+<text x="342" y="42" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="22" font-weight="700" text-anchor="start" >原生像元与时间层</text>
+<text x="744" y="42" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="22" font-weight="700" text-anchor="start" >回查样区中位数</text>
+<line x1="26" y1="61" x2="984" y2="61" stroke="#8daec4" stroke-width="1.75"/>
+<line x1="290" y1="82" x2="290" y2="427" stroke="#c8dbe8" stroke-width="1.2"/>
+<line x1="699" y1="82" x2="699" y2="427" stroke="#c8dbe8" stroke-width="1.2"/>
+<text x="27" y="100" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="17.2" font-weight="620" text-anchor="start" >49QHE   ·   EPSG:32649</text>
+<text x="27" y="130" fill="#405f79" font-family="Consolas,'Microsoft YaHei',monospace" font-size="15.7" font-weight="560" text-anchor="start" >805500, 2494380 m</text>
+<rect x="29" y="148" width="216" height="216" rx="0" fill="#fff" stroke="none" stroke-width="1" />
+<line x1="29" y1="148" x2="29" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="148" x2="245" y2="148" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="37" y1="148" x2="37" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="156" x2="245" y2="156" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="45" y1="148" x2="45" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="164" x2="245" y2="164" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="53" y1="148" x2="53" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="172" x2="245" y2="172" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="61" y1="148" x2="61" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="180" x2="245" y2="180" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="69" y1="148" x2="69" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="188" x2="245" y2="188" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="77" y1="148" x2="77" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="196" x2="245" y2="196" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="85" y1="148" x2="85" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="204" x2="245" y2="204" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="93" y1="148" x2="93" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="212" x2="245" y2="212" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="101" y1="148" x2="101" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="220" x2="245" y2="220" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="109" y1="148" x2="109" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="228" x2="245" y2="228" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="117" y1="148" x2="117" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="236" x2="245" y2="236" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="125" y1="148" x2="125" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="244" x2="245" y2="244" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="133" y1="148" x2="133" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="252" x2="245" y2="252" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="141" y1="148" x2="141" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="260" x2="245" y2="260" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="149" y1="148" x2="149" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="268" x2="245" y2="268" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="157" y1="148" x2="157" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="276" x2="245" y2="276" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="165" y1="148" x2="165" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="284" x2="245" y2="284" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="173" y1="148" x2="173" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="292" x2="245" y2="292" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="181" y1="148" x2="181" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="300" x2="245" y2="300" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="189" y1="148" x2="189" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="308" x2="245" y2="308" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="197" y1="148" x2="197" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="316" x2="245" y2="316" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="205" y1="148" x2="205" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="324" x2="245" y2="324" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="213" y1="148" x2="213" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="332" x2="245" y2="332" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="221" y1="148" x2="221" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="340" x2="245" y2="340" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="229" y1="148" x2="229" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="348" x2="245" y2="348" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="237" y1="148" x2="237" y2="364" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="29" y1="356" x2="245" y2="356" stroke="#d8e3eb" stroke-width="0.72"/>
+<line x1="245" y1="148" x2="245" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<line x1="29" y1="364" x2="245" y2="364" stroke="#94acc1" stroke-width="1.3"/>
+<rect x="29" y="148" width="216" height="216" rx="0" fill="none" stroke="#0e2943" stroke-width="1.5" />
+<rect x="125" y="244" width="24" height="24" rx="0" fill="#fee2bd" stroke="#bb590a" stroke-width="1.75" />
+<line x1="133" y1="244" x2="133" y2="268" stroke="#d58942" stroke-width="1"/>
+<line x1="125" y1="252" x2="149" y2="252" stroke="#d58942" stroke-width="1"/>
+<line x1="141" y1="244" x2="141" y2="268" stroke="#d58942" stroke-width="1"/>
+<line x1="125" y1="260" x2="149" y2="260" stroke="#d58942" stroke-width="1"/>
+<rect x="26" y="145" width="6" height="6" rx="0" fill="#0e2943" stroke="none" stroke-width="1" />
+<polyline points="29,152 29,143" fill="none" stroke="#0e2943" stroke-width="1.3" stroke-linejoin="round" />
+<polyline points="29,145 29,140 35,140" fill="none" stroke="#0e2943" stroke-width="1.25" stroke-linejoin="round" />
+<text x="137" y="392" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="17.5" font-weight="670" text-anchor="middle" >270 m × 270 m</text>
+<rect x="28" y="410" width="13" height="13" rx="0" fill="#fee2bd" stroke="#bb590a" stroke-width="1.4" />
+<text x="49" y="422" fill="#405f79" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="15.2" font-weight="570" text-anchor="start" >1 个 30 m 格覆盖 9 个 10 m 格</text>
+<polygon points="383,133 339,152 383,171 427,152" fill="#4cb69a" stroke="#087760" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="347.8" y1="155.8" x2="365.4" y2="148.2" stroke="#087760" stroke-width="1"/>
+<line x1="418.2" y1="155.8" x2="400.6" y2="148.2" stroke="#087760" stroke-width="1"/>
+<polygon points="383,113.5 339,132.5 383,151.5 427,132.5" fill="#d3f5e9" stroke="#087760" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="347.8" y1="136.3" x2="365.4" y2="128.7" stroke="#087760" stroke-width="1"/>
+<line x1="418.2" y1="136.3" x2="400.6" y2="128.7" stroke="#087760" stroke-width="1"/>
+<polygon points="383,94 339,113 383,132 427,113" fill="#d3f5e9" stroke="#087760" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="391.8" y1="97.8" x2="347.8" y2="116.8" stroke="#4cb69a" stroke-width="0.95"/>
+<line x1="374.2" y1="97.8" x2="418.2" y2="116.8" stroke="#4cb69a" stroke-width="0.95"/>
+<line x1="400.6" y1="101.6" x2="356.6" y2="120.6" stroke="#4cb69a" stroke-width="0.95"/>
+<line x1="365.4" y1="101.6" x2="409.4" y2="120.6" stroke="#4cb69a" stroke-width="0.95"/>
+<line x1="409.4" y1="105.4" x2="365.4" y2="124.4" stroke="#4cb69a" stroke-width="0.95"/>
+<line x1="356.6" y1="105.4" x2="400.6" y2="124.4" stroke="#4cb69a" stroke-width="0.95"/>
+<line x1="418.2" y1="109.2" x2="374.2" y2="128.2" stroke="#4cb69a" stroke-width="0.95"/>
+<line x1="347.8" y1="109.2" x2="391.8" y2="128.2" stroke="#4cb69a" stroke-width="0.95"/>
+<polygon points="383,109.2 374.2,113 383,116.8 391.8,113" fill="#ffb657" stroke="#9c560e" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="328,152 328,118.6" fill="none" stroke="#087760" stroke-width="1.4" stroke-linejoin="round" />
+<polygon points="328,113 324.36,120 331.64,120" fill="#087760" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="451" y="109" fill="#087760" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="19.9" font-weight="700" text-anchor="start" >Sentinel-2</text>
+<text x="451" y="140" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="530" text-anchor="start" >72 景   ·   27 × 27   ·   10 m</text>
+<text x="451" y="168" fill="#405f79" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="500" text-anchor="start" >B04 + B08   ·   SCL</text>
+<polyline points="681,133 709.6,133" fill="none" stroke="#087760" stroke-width="2" stroke-linejoin="round" />
+<polygon points="716,133 708,128.84 708,137.16" fill="#087760" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="744" y="106" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="17.6" font-weight="590" text-anchor="start" >2025-12-09</text>
+<text x="744" y="138" fill="#087760" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="21.2" font-weight="690" text-anchor="start" >NDVI   0.127</text>
+<text x="744" y="167" fill="#405f79" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="450" text-anchor="start" >场景 ID 与 UTC</text>
+<line x1="314" y1="195" x2="984" y2="195" stroke="#c8dbe8" stroke-width="1.15"/>
+<polygon points="383,256 339,275 383,294 427,275" fill="#75acd8" stroke="#145f9b" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="347.8" y1="278.8" x2="365.4" y2="271.2" stroke="#145f9b" stroke-width="1"/>
+<line x1="418.2" y1="278.8" x2="400.6" y2="271.2" stroke="#145f9b" stroke-width="1"/>
+<polygon points="383,236.5 339,255.5 383,274.5 427,255.5" fill="#d7ebfb" stroke="#145f9b" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="347.8" y1="259.3" x2="365.4" y2="251.7" stroke="#145f9b" stroke-width="1"/>
+<line x1="418.2" y1="259.3" x2="400.6" y2="251.7" stroke="#145f9b" stroke-width="1"/>
+<polygon points="383,217 339,236 383,255 427,236" fill="#d7ebfb" stroke="#145f9b" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="391.8" y1="220.8" x2="347.8" y2="239.8" stroke="#75acd8" stroke-width="0.95"/>
+<line x1="374.2" y1="220.8" x2="418.2" y2="239.8" stroke="#75acd8" stroke-width="0.95"/>
+<line x1="400.6" y1="224.6" x2="356.6" y2="243.6" stroke="#75acd8" stroke-width="0.95"/>
+<line x1="365.4" y1="224.6" x2="409.4" y2="243.6" stroke="#75acd8" stroke-width="0.95"/>
+<line x1="409.4" y1="228.4" x2="365.4" y2="247.4" stroke="#75acd8" stroke-width="0.95"/>
+<line x1="356.6" y1="228.4" x2="400.6" y2="247.4" stroke="#75acd8" stroke-width="0.95"/>
+<line x1="418.2" y1="232.2" x2="374.2" y2="251.2" stroke="#75acd8" stroke-width="0.95"/>
+<line x1="347.8" y1="232.2" x2="391.8" y2="251.2" stroke="#75acd8" stroke-width="0.95"/>
+<polygon points="383,232.2 374.2,236 383,239.8 391.8,236" fill="#ffb657" stroke="#9c560e" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="328,275 328,241.6" fill="none" stroke="#145f9b" stroke-width="1.4" stroke-linejoin="round" />
+<polygon points="328,236 324.36,243 331.64,243" fill="#145f9b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="451" y="232" fill="#145f9b" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="19.9" font-weight="700" text-anchor="start" >Sentinel-1</text>
+<text x="451" y="263" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="530" text-anchor="start" >106 个月   ·   9 × 9   ·   30 m</text>
+<text x="451" y="291" fill="#405f79" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="500" text-anchor="start" >TK11   ·   VV / VH</text>
+<polyline points="681,256 709.6,256" fill="none" stroke="#145f9b" stroke-width="2" stroke-linejoin="round" />
+<polygon points="716,256 708,251.84 708,260.16" fill="#145f9b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="744" y="229" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="17.6" font-weight="590" text-anchor="start" >2025-12</text>
+<text x="744" y="261" fill="#145f9b" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="21.2" font-weight="690" text-anchor="start" >VV   +0.43 dB</text>
+<text x="744" y="290" fill="#405f79" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="450" text-anchor="start" >轨道、月份与观测数</text>
+<line x1="314" y1="318" x2="984" y2="318" stroke="#c8dbe8" stroke-width="1.15"/>
+<polygon points="383,379 339,398 383,417 427,398" fill="#ba8ddb" stroke="#7348a0" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="347.8" y1="401.8" x2="365.4" y2="394.2" stroke="#7348a0" stroke-width="1"/>
+<line x1="418.2" y1="401.8" x2="400.6" y2="394.2" stroke="#7348a0" stroke-width="1"/>
+<polygon points="383,359.5 339,378.5 383,397.5 427,378.5" fill="#ecdfff" stroke="#7348a0" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="347.8" y1="382.3" x2="365.4" y2="374.7" stroke="#7348a0" stroke-width="1"/>
+<line x1="418.2" y1="382.3" x2="400.6" y2="374.7" stroke="#7348a0" stroke-width="1"/>
+<polygon points="383,340 339,359 383,378 427,359" fill="#ecdfff" stroke="#7348a0" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="391.8" y1="343.8" x2="347.8" y2="362.8" stroke="#ba8ddb" stroke-width="0.95"/>
+<line x1="374.2" y1="343.8" x2="418.2" y2="362.8" stroke="#ba8ddb" stroke-width="0.95"/>
+<line x1="400.6" y1="347.6" x2="356.6" y2="366.6" stroke="#ba8ddb" stroke-width="0.95"/>
+<line x1="365.4" y1="347.6" x2="409.4" y2="366.6" stroke="#ba8ddb" stroke-width="0.95"/>
+<line x1="409.4" y1="351.4" x2="365.4" y2="370.4" stroke="#ba8ddb" stroke-width="0.95"/>
+<line x1="356.6" y1="351.4" x2="400.6" y2="370.4" stroke="#ba8ddb" stroke-width="0.95"/>
+<line x1="418.2" y1="355.2" x2="374.2" y2="374.2" stroke="#ba8ddb" stroke-width="0.95"/>
+<line x1="347.8" y1="355.2" x2="391.8" y2="374.2" stroke="#ba8ddb" stroke-width="0.95"/>
+<polygon points="383,355.2 374.2,359 383,362.8 391.8,359" fill="#ffb657" stroke="#9c560e" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="328,398 328,364.6" fill="none" stroke="#7348a0" stroke-width="1.4" stroke-linejoin="round" />
+<polygon points="328,359 324.36,366 331.64,366" fill="#7348a0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="451" y="355" fill="#7348a0" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="19.9" font-weight="700" text-anchor="start" >AlphaEarth</text>
+<text x="451" y="386" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="530" text-anchor="start" >9 年   ·   27 × 27   ·   10 m</text>
+<text x="451" y="414" fill="#405f79" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="500" text-anchor="start" >A00–A63   ·   2017</text>
+<polyline points="681,379 709.6,379" fill="none" stroke="#7348a0" stroke-width="2" stroke-linejoin="round" />
+<polygon points="716,379 708,374.84 708,383.16" fill="#7348a0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="744" y="352" fill="#0e2943" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="17.6" font-weight="590" text-anchor="start" >2025</text>
+<text x="744" y="384" fill="#7348a0" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="21.2" font-weight="690" text-anchor="start" >余弦相似度   0.624</text>
+<text x="744" y="413" fill="#405f79" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="16" font-weight="450" text-anchor="start" >与 2017 年同位置配对</text>
+<line x1="26" y1="450" x2="984" y2="450" stroke="#c8dbe8" stroke-width="1.4"/>
+<text x="27" y="481" fill="#405f79" font-family="'Segoe UI','Microsoft YaHei','Arial',sans-serif" font-size="17.2" font-weight="520" text-anchor="start" >图层表示先后顺序。每个数据源沿用各自的格网、时间标签和质量掩膜。</text>
+</svg>
