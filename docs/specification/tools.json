@@ -1,0 +1,486 @@
+[
+  {
+    "version": "0.1",
+    "id": "s1",
+    "repository": "https://github.com/ottoKae/S1-GRiTS",
+    "access": "ASF public RTC files",
+    "spatial": {
+      "reference": "MGRS tile and UTM grid, with orbit direction and relative track",
+      "support": "Raster cells on a declared output grid"
+    },
+    "temporal": {
+      "period": "scene or calendar month",
+      "clock": "UTC"
+    },
+    "variables": [
+      {
+        "name": "VV_dB",
+        "unit": "dB"
+      },
+      {
+        "name": "VH_dB",
+        "unit": "dB"
+      }
+    ],
+    "quality": {
+      "check": "Check both polarization masks and positive n_obs in monthly products.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "Sentinel-1 OPERA RTC-S1",
+      "identity": "burst ID, track and processing signature"
+    },
+    "storage": {
+      "format": "Zarr and catalog.parquet"
+    },
+    "update": {
+      "key": "tile, grid, product, track and time",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "s2",
+    "repository": "https://github.com/ottoKae/S2-GRiTS",
+    "access": "Public Earth Search",
+    "spatial": {
+      "reference": "MGRS tile, native UTM groups at 10, 20 and 60 m",
+      "support": "Raster cells with separate SCL support"
+    },
+    "temporal": {
+      "period": "acquisition",
+      "clock": "UTC"
+    },
+    "variables": [
+      {
+        "name": "B04 red",
+        "unit": "reflectance"
+      },
+      {
+        "name": "B08 NIR",
+        "unit": "reflectance"
+      },
+      {
+        "name": "SCL",
+        "unit": "class"
+      }
+    ],
+    "quality": {
+      "check": "Require the same collection and item for quality and spectral groups. Apply band scale, offset and nodata before computing NDVI.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "Sentinel-2 Collection 1 L2A",
+      "identity": "collection, item ID, assets and processing baseline"
+    },
+    "storage": {
+      "format": "Zarr, catalog.parquet and optional quality links"
+    },
+    "update": {
+      "key": "tile, collection, item and resolution group",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "landsat",
+    "repository": "https://github.com/ottoKae/LandSat-GRiTS",
+    "access": "Planetary Computer or authorized AWS access",
+    "spatial": {
+      "reference": "MGRS target extent on a projected UTM grid",
+      "support": "60 m MSS L1 or 30 m multispectral L2 cells"
+    },
+    "temporal": {
+      "period": "scene",
+      "clock": "UTC"
+    },
+    "variables": [
+      {
+        "name": "MSS red",
+        "unit": "DN"
+      },
+      {
+        "name": "L2 red",
+        "unit": "reflectance"
+      },
+      {
+        "name": "QA_PIXEL",
+        "unit": "bitmask"
+      }
+    ],
+    "quality": {
+      "check": "Check present and valid per band. Decode sensor-specific QA before interpreting cloud-free conditions.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "USGS Landsat Collection 2",
+      "identity": "collection-scoped scene ID, WRS path and row"
+    },
+    "storage": {
+      "format": "Zarr with a commit ledger"
+    },
+    "update": {
+      "key": "collection, scene ID, product and target grid",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "hls",
+    "repository": "https://github.com/ottoKae/HLS-GRiTS",
+    "access": "Earthdata Login",
+    "spatial": {
+      "reference": "MGRS and the 30 m HLS UTM grid",
+      "support": "Harmonized optical raster cells"
+    },
+    "temporal": {
+      "period": "scene or calendar month",
+      "clock": "UTC"
+    },
+    "variables": [
+      {
+        "name": "red",
+        "unit": "reflectance"
+      },
+      {
+        "name": "NIR",
+        "unit": "reflectance"
+      },
+      {
+        "name": "Fmask",
+        "unit": "bitmask"
+      }
+    ],
+    "quality": {
+      "check": "Keep sensor identity, decode Fmask and retain composite counts.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "NASA HLS v2 L30 and S30",
+      "identity": "HLS product, tile, granule and processing version"
+    },
+    "storage": {
+      "format": "GeoTIFF or Zarr"
+    },
+    "update": {
+      "key": "tile, product, acquisition or composite period and version",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "ps",
+    "repository": "https://github.com/ottoKae/PS-GRiTS",
+    "access": "Planet account, entitlements and quota",
+    "spatial": {
+      "reference": "PSScene asset transform or native basemap quad scheme",
+      "support": "Scene pixels or mosaic quads"
+    },
+    "temporal": {
+      "period": "acquisition or mosaic period",
+      "clock": "product label"
+    },
+    "variables": [
+      {
+        "name": "surface reflectance",
+        "unit": "asset-defined"
+      },
+      {
+        "name": "UDM2",
+        "unit": "mask"
+      }
+    ],
+    "quality": {
+      "check": "Use the delivered mask where available. Keep source scenes and mosaic periods separate.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "PlanetScope PSScene and Planet Basemaps",
+      "identity": "item and asset ID or mosaic and quad ID"
+    },
+    "storage": {
+      "format": "Source imagery, metadata and optional derived Zarr"
+    },
+    "update": {
+      "key": "item, asset and grid or mosaic, quad and revision",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "s3",
+    "repository": "https://github.com/ottoKae/S3-GRiTS",
+    "access": "Planetary Computer or authorized Copernicus Data Space",
+    "spatial": {
+      "reference": "Geolocated swath or 0.01 degree target grid in EPSG:4326",
+      "support": "Approx. 1 km pixels or labelled target cells"
+    },
+    "temporal": {
+      "period": "pass",
+      "clock": "UTC"
+    },
+    "variables": [
+      {
+        "name": "land surface temperature LST",
+        "unit": "K"
+      },
+      {
+        "name": "uncertainty",
+        "unit": "K"
+      },
+      {
+        "name": "confidence",
+        "unit": "bitmask"
+      }
+    ],
+    "quality": {
+      "check": "Separate day and night. Preserve cloud, pointing, validity and uncertainty information.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "Sentinel-3 SLSTR L2 LST",
+      "identity": "spacecraft, product ID, orbit and processing baseline"
+    },
+    "storage": {
+      "format": "Parquet swath records and Zarr grids"
+    },
+    "update": {
+      "key": "source pixel or target grid and pass",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "era5",
+    "repository": "https://github.com/ottoKae/ERA5-GRiTS",
+    "access": "NSF NCAR GDEX",
+    "spatial": {
+      "reference": "Global regular latitude and longitude grid at 0.25 degree",
+      "support": "Grid nodes, including nearest-node station extracts"
+    },
+    "temporal": {
+      "period": "hour",
+      "clock": "UTC"
+    },
+    "variables": [
+      {
+        "name": "2 m air temperature",
+        "unit": "K"
+      },
+      {
+        "name": "10 m wind components",
+        "unit": "m/s"
+      }
+    ],
+    "quality": {
+      "check": "Check missing hours, coordinates, units and levels. Keep forecasts separate from analyses.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "ECMWF ERA5 hourly reanalysis",
+      "identity": "dataset, source file, variable, level and valid time"
+    },
+    "storage": {
+      "format": "Regional Zarr, station CSV"
+    },
+    "update": {
+      "key": "grid, variable, level, analysis hour or forecast cycle and lead",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "ntl",
+    "repository": "https://github.com/ottoKae/NTL-GRiTS",
+    "access": "Earthdata Login",
+    "spatial": {
+      "reference": "Native 10 degree h/v tiles, 15 arc-second geographic grid",
+      "support": "Native DNB cells"
+    },
+    "temporal": {
+      "period": "daily observation, monthly or annual composite",
+      "clock": "product label"
+    },
+    "variables": [
+      {
+        "name": "DNB radiance",
+        "unit": "nW cm-2 sr-1"
+      },
+      {
+        "name": "Mandatory_Quality_Flag",
+        "unit": "class"
+      }
+    ],
+    "quality": {
+      "check": "Distinguish direct and gap-filled retrievals. Screen product-specific flags and snow, keeping valid zero values.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "NASA Black Marble VNP46A1–A4 Collection 2 VIIRS",
+      "identity": "product, h/v tile, collection and production time"
+    },
+    "storage": {
+      "format": "HDF5 source and Zarr cube"
+    },
+    "update": {
+      "key": "product, collection, tile, period and revision",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "s5p",
+    "repository": "https://github.com/ottoKae/S5P-GRiTS",
+    "access": "Authorized Earth Engine project",
+    "spatial": {
+      "reference": "EPSG:4326, 1 degree windows sampled at 0.01 degree",
+      "support": "Gridded L3 cells"
+    },
+    "temporal": {
+      "period": "pass",
+      "clock": "UTC"
+    },
+    "variables": [
+      {
+        "name": "NO2 column",
+        "unit": "mol/m2"
+      },
+      {
+        "name": "SO2 column",
+        "unit": "mol/m2"
+      },
+      {
+        "name": "CO column",
+        "unit": "mol/m2"
+      },
+      {
+        "name": "absorbing aerosol index",
+        "unit": "1"
+      },
+      {
+        "name": "cloud fraction",
+        "unit": "1"
+      }
+    ],
+    "quality": {
+      "check": "Keep OFFL and NRTI distinct. Use the collection mask and product-specific rules.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "Sentinel-5P TROPOMI L3",
+      "identity": "Earth Engine collection, image ID and observation time"
+    },
+    "storage": {
+      "format": "Zarr v3 and Parquet catalog"
+    },
+    "update": {
+      "key": "product, processing stream, window and image ID",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "phenocam",
+    "repository": "https://github.com/ottoKae/PhenoCam-GRiTS",
+    "access": "Public Network or Earthdata Login for protected files",
+    "spatial": {
+      "reference": "Site, camera field of view, ROI ID and mask version",
+      "support": "Camera region of interest"
+    },
+    "temporal": {
+      "period": "photo or day",
+      "clock": "site local standard time"
+    },
+    "variables": [
+      {
+        "name": "green chromatic coordinate GCC",
+        "unit": "1"
+      }
+    ],
+    "quality": {
+      "check": "Validate photos, ROI and coverage. Preserve missing days and the camera time basis.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "PhenoCam Network and ORNL DAAC",
+      "identity": "network, site, filename, image digest and ROI"
+    },
+    "storage": {
+      "format": "Local photographs, masks and tabular series"
+    },
+    "update": {
+      "key": "source, site, ROI, date and image identity",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "lidar",
+    "repository": "https://github.com/ottoKae/LiDAR-GRiTS",
+    "access": "Public CMR search and Earthdata Login for downloads",
+    "spatial": {
+      "reference": "MGRS selection with native coordinates retained",
+      "support": "Footprint, segment or shot"
+    },
+    "temporal": {
+      "period": "observation with annual partitions",
+      "clock": "product time"
+    },
+    "variables": [
+      {
+        "name": "height or elevation",
+        "unit": "m"
+      }
+    ],
+    "quality": {
+      "check": "Use each instrument’s quality flags and keep vertical references separate.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "GEDI, ICESat-2 ATL08 and ICESat GLAS",
+      "identity": "mission, product, granule, beam or track and observation ID"
+    },
+    "storage": {
+      "format": "GeoParquet and SQLite index"
+    },
+    "update": {
+      "key": "product, version, granule and original record ID",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  },
+  {
+    "version": "0.1",
+    "id": "aef",
+    "repository": "https://github.com/ottoKae/AEF-GRiTS",
+    "access": "Authorized Earth Engine project",
+    "spatial": {
+      "reference": "Native 10 m UTM grid with explicit tile and affine transform",
+      "support": "64-component pixel vector"
+    },
+    "temporal": {
+      "period": "calendar year",
+      "clock": "year label"
+    },
+    "variables": [
+      {
+        "name": "A00–A63",
+        "unit": "1"
+      }
+    ],
+    "quality": {
+      "check": "Require complete, finite, nonzero vectors in both years for cosine similarity.",
+      "missing": "null with explicit reason"
+    },
+    "provenance": {
+      "product": "Google AlphaEarth Foundations Satellite Embedding V1",
+      "identity": "asset, year, grid and source signature"
+    },
+    "storage": {
+      "format": "Zarr and GeoTIFF grids or Parquet points"
+    },
+    "update": {
+      "key": "source version, grid and year",
+      "policy": "Check the source revision before replacing an existing key."
+    }
+  }
+]
