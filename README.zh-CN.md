@@ -7,37 +7,46 @@
 </p>
 <p align="center"><strong>简体中文</strong> · <a href="README.md">English</a></p>
 
-<p align="center"><a href="#深圳湾的三种时间尺度">深圳湾</a> · <a href="#选择数据工具">12 个工具</a> · <a href="#快速开始">快速开始</a></p>
+<p align="center"><a href="#深圳湾多源时间序列">深圳湾</a> · <a href="#选择数据工具">12 个工具</a> · <a href="#快速开始">快速开始</a> · <a href="docs/specification/README.zh-CN.md">规范</a></p>
 
 ---
 
 🛰️ **[GRiTS Data Cubes](#选择数据工具)**　选一个数据源，按位置和时间在本地建库。<br>
 📦 **[GRiTS-Resolver](#grits-resolver)**　读取并对齐已有的 Sentinel-1 和 Sentinel-2 数据。
 
-## 深圳湾的三种时间尺度
+## 深圳湾多源时间序列
 
-在深圳湾固定一块 **270 m × 270 m** 的样区。九年里，Sentinel-2 逐景记录光学信号，Sentinel-1 按月汇总雷达回波，AlphaEarth 描述每年的地表特征。
+**同一地点，七类数据。** 先看 1973 至 2025 年几个时期的 Landsat 岸线，再沿着图中标记的位置，读出 2017 至 2025 年的六组时间序列。
 
 <p align="center">
-  <a href="assets/shenzhen-bay.zh-CN.png">
+  <a href="assets/shenzhen-seven.zh-CN.png">
     <picture>
-      <source media="(max-width: 600px)" srcset="assets/shenzhen-bay-mobile.zh-CN.png">
-      <img src="assets/shenzhen-bay.zh-CN.png" width="100%" alt="深圳湾同一块 270 米见方的样区，2017 至 2025 年有 58 个日期的 NDVI、105 个月的 VV 和 VH、9 年的嵌入相似度。">
+      <source media="(max-width: 600px)" srcset="assets/shenzhen-seven-mobile.zh-CN.png">
+      <img src="assets/shenzhen-seven.zh-CN.png" width="100%" alt="深圳湾 Landsat 影像和六组独立时序。通过筛选的有 58 个光学日期、105 个雷达月份、9 年嵌入、84 个夜光窗口、41 个地表温度窗口和 108 个气温窗口。">
     </picture>
   </a>
 </p>
 
-**图例**　白框标出同一块地，白圈对应地图的日期。绿点是 NDVI，蓝线与橙线是 VV、VH 后向散射（dB），紫柱是年度嵌入与 2017 年的余弦相似度。
+**图例**　白色十字标记 270 米见方的样区。S2、S1 和 AlphaEarth 使用相同边界。末三行取样区中心所在的较粗格网，每月只取 1 至 5 日。图轴下的叉号表示记录未通过筛选，空心圆表示当月没有本地记录。
 
-2017–2025 年，在所选本地记录中有 **58 个光学日期、105 个雷达月份和 9 年的嵌入向量**通过筛选。年度向量由 AEF-GRiTS 单独读取。
+[七类来源与复核结果](docs/SHENZHEN.zh-CN.md) · [样区三图对照](docs/SHENZHEN.zh-CN.md#固定样区的三种时间尺度) · [教学 Notebook](examples/shenzhen_bay.ipynb) · [查看大图](assets/shenzhen-seven.zh-CN.png)
 
-[逐月查看观测日历](docs/SHENZHEN.zh-CN.md) · [窗口与配色](docs/SHENZHEN.zh-CN.md#定位窗口) · [高清图](assets/shenzhen-bay.zh-CN.png) · [手机图](assets/shenzhen-bay-mobile.zh-CN.png)
-
-Contains modified Copernicus Sentinel data 2017–2025. 雷达产品由 NASA OPERA 处理。The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. [数据署名与使用条款](docs/SHENZHEN.zh-CN.md#署名)
+USGS Landsat、NASA OPERA 和 Black Marble。图中使用经处理的 Copernicus Sentinel 2017 至 2025 年数据与 Copernicus 气候变化服务信息。AlphaEarth Foundations 卫星嵌入数据由 Google 与 Google DeepMind 制作。[数据来源与使用条款](docs/SHENZHEN.zh-CN.md#署名)
 
 ## 选择数据工具
 
 12 个项目可独立使用。先选观测量，再看时间粒度、格网和获取条件。点击名称进入对应项目的中文说明。
+
+<p align="center">
+  <a href="docs/specification/README.zh-CN.md">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/series-flow-mobile.zh-CN.svg">
+      <img src="assets/series-flow.zh-CN.svg" width="100%" alt="从 12 个项目选择数据源，保留各自的格网、时间和质量信息。Resolver 配对 S1 和 S2，其他产品用各项目接口读取。">
+    </picture>
+  </a>
+</p>
+
+[数据立方体规范 v0.1 草案](docs/specification/README.zh-CN.md) · [机器可读目录](docs/specification/tools.json)
 
 [地表影像](#地表影像) · [温度与环境](#温度与环境) · [物候、高度与嵌入](#物候高度与嵌入)
 
@@ -118,17 +127,28 @@ Contains modified Copernicus Sentinel data 2017–2025. 雷达产品由 NASA OPE
 
 ## 数据质量与时间序列
 
-以深圳湾为例，每个点代表样区内合格像元的中位数。本例要求至少 80% 的像元合格，其他应用可以选择自己的阈值。
+S2、S1 和 AlphaEarth 取同一块 270 m 见方的样区，至少 80% 的像元合格时计算中位数。下方三条环境序列分别按[五日窗口](docs/SHENZHEN.zh-CN.md#环境背景)统计。
 
 - **逐景**　72 个光学日期中有 58 个合格。先用 SCL 过滤，再由校准后的 B08 和 B04 逐像元计算 NDVI。
 - **逐月**　108 个自然月中有 106 条升轨 TK11 月记录，其中 105 条合格。2024 年 7 月和 2025 年 6 月没有本地记录，2025 年 2 月有记录但合格像元为零。三处均断线。
 - **逐年**　9 年均可与 2017 年同位置的 64 维向量配对。2025 年余弦相似度中位数为 **0.624**，不能据此直接推断地表变化概率。
 
+**两种传感器一起能覆盖多少个月？** 在这批本地样本的 108 个月里，S1 和 S2 有 55 个月同时合格，每个月至少有一种合格。两者测量的物理量不同，各自曲线仍保留空档。
+
 [检查筛选门槛与数值](docs/SHENZHEN.zh-CN.md#复算数值) · [质量层、时间与来源](docs/READING.zh-CN.md)
 
 ## 快速开始
 
-在独立的 **Python 3.12** 环境下进入仓库根目录。安装依赖可能需要联网。安装后可离线运行下面的日期匹配，无需数据、登录或写出文件。
+在仓库根目录用 Python 3.12 试跑**离线示例**。只用标准库，无需安装软件包、登录或准备影像。
+
+```sh
+python examples/series.py --find temperature
+python examples/series.py --demo --month 2025-12
+```
+
+第一条命令找到 S3 和 ERA5。第二条使用**模拟观测**，保留有效的雷达 0 dB 读数，并将未通过筛选的地表温度标为 `null`。[改用本地观测](docs/SHENZHEN.zh-CN.md#运行案例)。
+
+使用 **S1 和 S2 读取器**时，在仓库根目录用独立的 Python 3.12 环境安装。安装依赖可能需要联网。
 
 ```sh
 python -m pip install .
@@ -184,7 +204,11 @@ else:
 
 ## AI Agent
 
-能在本机运行 Python 且获准读取归档的智能体，可以按下面的要求执行示例。
+同一组命令也可以由获准读取本地目录的智能体执行。[只读操作指南](docs/AGENT.zh-CN.md)列出选型、输入检查、时间缺口和输出字段。
+
+> 查找地表温度和气温工具，读取我指定目录中深圳湾 2025 年 12 月的结果。分别列出格网、取样日期、单位和通过筛选的数量。缺少文件与没有合格观测分开报告。不要登录、下载或修改文件。
+
+如需直接读取雷达归档，可指定固定窗口。
 
 > 离线读取 49QHE 升轨 TK11 在 2025 年 12 月的记录。以第 1201 行、第 995 列为中心取 9 × 9 窗口，返回轨道、月份、合格像元数和 VV、VH 中位数（dB）。少于 65 个合格像元时只报数量，中位数留空。找不到归档时列出缺少的输入。保持本地文件原样。
 
@@ -192,4 +216,5 @@ else:
 
 - [读取指南](docs/READING.zh-CN.md) · [环境](environment.yml) · [版本记录](CHANGELOG.md)
 - [S1 与 S2 对齐](docs/S1_S2_ALIGNMENT_ZH.md) · [跨瓦片质量层](docs/CROSS_TILE_QUALITY_20261016_ZH.md) · [来源核验与迁移](docs/PROVENANCE_READING_ZH.md)
-- [深圳湾案例与署名](docs/SHENZHEN.zh-CN.md#署名)　引用时注明读取器版本、数据集合、格网、轨道、日期和筛选规则。各项目分别声明其许可。[本包元数据](pyproject.toml)尚未声明软件许可。
+- [软件引用](CITATION.cff) · [数据来源与署名](docs/SHENZHEN.zh-CN.md#署名)。引用时注明提交版本、数据集合、格网、轨道、日期和筛选规则。
+- 本仓库自有软件采用 [MIT 许可](LICENSE)。其他项目、依赖、数据及其衍生图件遵循各自的许可与署名要求。

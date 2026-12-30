@@ -1,17 +1,19 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "grits-resolver"
 version = "0.4.0rc1"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Lazy S1-GRiTS and S2-GRiTS virtual cube resolver"
 requires-python = ">=3.12,<3.13"
 dependencies = ["affine", "numpy", "pandas", "pyarrow", "rasterio", "xarray", "zarr>=3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.4"]
+dev = ["pytest>=7.4", "jsonschema>=4.18"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

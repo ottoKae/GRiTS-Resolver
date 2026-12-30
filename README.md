@@ -7,7 +7,7 @@
 </p>
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong>English</strong></p>
 
-<p align="center"><a href="#shenzhen-bay-time-series">Shenzhen Bay</a> · <a href="#choose-a-data-tool">12 tools</a> · <a href="#quick-start">Quick start</a></p>
+<p align="center"><a href="#shenzhen-bay-time-series">Shenzhen Bay</a> · <a href="#choose-a-data-tool">12 tools</a> · <a href="#quick-start">Quick start</a> · <a href="docs/specification/README.md">Specification</a></p>
 
 ---
 
@@ -16,28 +16,37 @@
 
 ## Shenzhen Bay time series
 
-How does the same **270 m × 270 m** patch look across nine years? Sentinel-2 records individual dates, Sentinel-1 tracks monthly backscatter, and AlphaEarth summarizes each year.
+**One location, seven sources.** Landsat shows the shoreline on selected dates from 1973 to 2025. Six more series follow the marked location during 2017–2025.
 
 <p align="center">
-  <a href="assets/shenzhen-bay.png">
+  <a href="assets/shenzhen-seven.png">
     <picture>
-      <source media="(max-width: 600px)" srcset="assets/shenzhen-bay-mobile.png">
-      <img src="assets/shenzhen-bay.png" width="100%" alt="The same 270 m square in Shenzhen Bay, 2017–2025. NDVI on 58 dates, VV and VH in 105 months and nine years of embedding similarity.">
+      <source media="(max-width: 600px)" srcset="assets/shenzhen-seven-mobile.png">
+      <img src="assets/shenzhen-seven.png" width="100%" alt="Shenzhen Bay. Landsat views above six separate series. Usable samples include 58 optical dates, 105 radar months, nine annual embeddings, 84 nighttime light windows, 41 surface temperature windows and 108 air temperature windows.">
     </picture>
   </a>
 </p>
 
-**Legend**　The white box marks the same ground area in each map. Rings mark the corresponding dates. Green dots show NDVI, blue and orange lines show VV and VH in dB, and purple bars compare each annual embedding to 2017.
+**Legend**　The cross marks a 270 m square. S2, S1 and AlphaEarth share its edges. The last three rows sample the surrounding grid cells on days 1–5 of each month. A cross below a plot marks a rejected sample. An open circle marks a month with no local record.
 
-Of the local observations selected for 2017–2025, **58 optical dates, 105 radar months and 9 years of embeddings** passed screening. AEF-GRiTS supplies the annual vectors separately.
+[Seven-source results](docs/SHENZHEN.md) · [Three maps of the same patch](docs/SHENZHEN.md#inside-the-270-m-square) · [Run the notebook](examples/shenzhen_bay.ipynb) · [Full size](assets/shenzhen-seven.png)
 
-[Observation calendar](docs/SHENZHEN.md) · [Window and map settings](docs/SHENZHEN.md#locate-the-window) · [Full size](assets/shenzhen-bay.png) · [Mobile](assets/shenzhen-bay-mobile.png)
-
-Contains modified Copernicus Sentinel data 2017–2025. Radar processing by NASA OPERA. The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. [Data credits and terms](docs/SHENZHEN.md#credits)
+USGS Landsat. Contains modified Copernicus Sentinel data 2017–2025 and modified Copernicus Climate Change Service information 2017–2025. NASA OPERA and Black Marble. The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. [Sources and terms](docs/SHENZHEN.md#credits)
 
 ## Choose a data tool
 
 Each of the 12 tools works on its own. Choose a variable, time scale and spatial unit, then follow the project link for access requirements and examples.
+
+<p align="center">
+  <a href="docs/specification/README.md">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/series-flow-mobile.svg">
+      <img src="assets/series-flow.svg" width="100%" alt="Choose from 12 tools, keep the original grid or observation geometry, then use the Resolver for S1 and S2 or each project’s reader for other sources.">
+    </picture>
+  </a>
+</p>
+
+[Data Cube Specification v0.1 draft](docs/specification/README.md) · [Machine-readable directory](docs/specification/tools.json)
 
 [Imagery](#surface-imagery) · [Environment](#temperature-and-environment) · [Land features](#phenology-height-and-embeddings)
 
@@ -118,11 +127,13 @@ For a pixel-by-pixel comparison on a single grid, select an S1 track as the targ
 
 ## Data quality and time series
 
-Each point in the Shenzhen Bay figure is the median of valid cells in the patch. This example requires at least 80% valid cells per observation. Choose a threshold for your own use case.
+The S2, S1 and AlphaEarth series summarize the same 270 m square. Each point is a median over at least 80% of its cells. The three environmental series use separate [five-day windows](docs/SHENZHEN.md#environmental-context).
 
 - **By scene**　58 of 72 optical dates passed. Screen with SCL and compute per-pixel NDVI from calibrated B08 and B04.
 - **By month**　Of 108 calendar months, 106 have ascending TK11 records and 105 passed. July 2024 and June 2025 have no local records. February 2025 has a record with zero valid cells. The lines break at all three gaps.
 - **By year**　All nine years have 64-component vectors paired with 2017 at the same pixels. The median cosine similarity in 2025 was **0.624**. This score cannot tell us the probability of surface change.
+
+**How much do the two sensors cover together?** In this local sample, S1 and S2 both passed in 55 of 108 months. At least one passed in every month. Each sensor still measures a different property, so the gaps in either series stay visible.
 
 [Check the numbers and thresholds](docs/SHENZHEN.md#recover-the-numbers) · [Quality, time and provenance](docs/READING.md)
 
@@ -130,7 +141,16 @@ Each point in the Shenzhen Bay figure is the median of valid cells in the patch.
 
 ## Quick start
 
-Use **Python 3.12** in a fresh environment at the repository root. Installation may fetch dependencies. The following date match runs offline without data, login or output files.
+From a checkout, try the **offline example** with Python 3.12. It uses the standard library. No installation, login or imagery is required.
+
+```sh
+python examples/series.py --find temperature
+python examples/series.py --demo --month 2025-12
+```
+
+The first command finds S3 and ERA5. The second uses **synthetic** observations. It retains zero radar backscatter in dB and reports a rejected surface temperature as `null`. [Use your own local exports](docs/SHENZHEN.md#run-the-example).
+
+For the **S1 and S2 reader**, install the package in a fresh Python 3.12 environment at the repository root. Installation may fetch dependencies.
 
 ```sh
 python -m pip install .
@@ -186,7 +206,11 @@ The output `81 0.43 -8.95` gives the valid count and median VV and VH in dB. The
 
 ## AI Agent
 
-An agent with access to local Python and permission to read the archive can run the same examples.
+An agent can run the same local commands. The [read-only guide](docs/AGENT.md) covers tool selection, input checks, gaps and output fields.
+
+> Find tools for surface and air temperature. Read the December 2025 Shenzhen Bay exports in the directory I provide. Keep grids, sample windows, units and accepted counts separate. Distinguish missing inputs from rejected records. Stay offline and leave files unchanged.
+
+For direct radar access, specify the footprint.
 
 > Read tile 49QHE on ascending track TK11 for December 2025. Use a 9 × 9 patch centred at row 1201, column 995. Report the track, month, valid count and median VV and VH in dB. If fewer than 65 cells pass, return the count and leave the medians empty. If the archive is unavailable, report the missing input. Work offline and leave the files unchanged.
 
@@ -194,4 +218,5 @@ An agent with access to local Python and permission to read the archive can run 
 
 - [Reading guide](docs/READING.md) · [Environment](environment.yml) · [Changelog](CHANGELOG.md)
 - Technical notes in Chinese cover [scene alignment](docs/S1_S2_ALIGNMENT_ZH.md), [cross-tile quality](docs/CROSS_TILE_QUALITY_20261016_ZH.md) and [provenance and relocation](docs/PROVENANCE_READING_ZH.md).
-- [Shenzhen Bay data credits](docs/SHENZHEN.md#credits). Cite the reader version, input collections, grid, track, dates and screening criteria. Each project has its own terms. [This package](pyproject.toml) has no declared software license.
+- [Software citation](CITATION.cff) · [Data credits](docs/SHENZHEN.md#credits). Record the commit, collections, grid, track, dates and quality criteria.
+- [MIT](LICENSE) covers the software authored in this repository. Other tools, dependencies, datasets and derived imagery retain their own terms and attribution requirements.

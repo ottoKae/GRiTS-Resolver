@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Link the twelve GRiTS data tools through machine-readable product profiles and
+  a draft v0.1 specification. The Python package still resolves S1 and S2.
+- Add an offline directory search, a synthetic notebook and a Shenzhen Bay
+  example that checks seven sources with separate spatial and temporal support.
+- Apply MIT to the repository's own software. Keep the data providers' terms
+  and the other tools' software licenses separate.
+
 ## 0.4.0rc1 — 2026-12-03 (candidate)
 
 - Validate S1 acquisition/month rows against their Zarr time axis while retaining

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite the software commit you used and credit the data providers separately."
+title: "GRiTS-Resolver and the GRiTS Data Cubes guide"
+type: software
+authors:
+  - name: "ottoKae"
+repository-code: "https://github.com/ottoKae/GRiTS-Resolver"
+license: MIT
+keywords:
+  - Earth observation
+  - gridded time series
+  - Sentinel-1
+  - Sentinel-2
+  - data cubes
