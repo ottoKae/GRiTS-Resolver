@@ -7,7 +7,7 @@
 </p>
 <p align="center"><strong>简体中文</strong> · <a href="README.md">English</a></p>
 
-<p align="center"><a href="#深圳湾多源时间序列">深圳湾</a> · <a href="#选择数据工具">12 个工具</a> · <a href="#快速开始">快速开始</a> · <a href="docs/specification/README.zh-CN.md">规范</a></p>
+<p align="center"><a href="#深圳湾多源时间序列">深圳湾</a> · <a href="#选择数据工具">12 个工具</a> · <a href="#快速开始">快速开始</a> · <a href="docs/specification/README.zh-CN.md">规范</a> · <a href="docs/LICENSING.zh-CN.md">非商业许可</a></p>
 
 ---
 
@@ -16,22 +16,24 @@
 
 ## 深圳湾多源时间序列
 
-**同一地点，七类数据。** 先看 1973 至 2025 年几个时期的 Landsat 岸线，再沿着图中标记的位置，读出 2017 至 2025 年的六组时间序列。
+**12 个工具看深圳湾。** Landsat 记录了 1973 至 2025 年间的岸线变化。沿着图中的十字往下看，2017–2025 年的 108 个月里，S2 样本有 58 个月通过筛选，HLS 又覆盖了 31 个月。两者合计有 **89 个月**可读到 NDVI。
 
 <p align="center">
-  <a href="assets/shenzhen-seven.zh-CN.png">
+  <a href="assets/shenzhen-series.zh-CN.png">
     <picture>
-      <source media="(max-width: 600px)" srcset="assets/shenzhen-seven-mobile.zh-CN.png">
-      <img src="assets/shenzhen-seven.zh-CN.png" width="100%" alt="深圳湾 Landsat 影像和六组独立时序。通过筛选的有 58 个光学日期、105 个雷达月份、9 年嵌入、84 个夜光窗口、41 个地表温度窗口和 108 个气温窗口。">
+      <source media="(max-width: 600px)" srcset="assets/shenzhen-series-mobile.zh-CN.png">
+      <img src="assets/shenzhen-series.zh-CN.png" width="100%" alt="深圳湾 Landsat 岸线与八组跨年时序。S2 和 HLS 合计覆盖 89 个月。下方列出 23 景 PlanetScope 选片、GEDI 与 ATL08 观测日。图幅内没有匹配的 PhenoCam 站点。">
     </picture>
   </a>
 </p>
 
-**图例**　白色十字标记 270 米见方的样区。S2、S1 和 AlphaEarth 使用相同边界。末三行取样区中心所在的较粗格网，每月只取 1 至 5 日。图轴下的叉号表示记录未通过筛选，空心圆表示当月没有本地记录。
+**图例**　十字标记 270 米见方样区。两行 NDVI 使用同一刻度，分别统计。HLS 也使用 Sentinel-2 影像。末四行在各自格网上取每月 1–5 日的数据。轴下的叉号表示未通过筛选，空心圆表示样本无记录。
 
-[七类来源与复核结果](docs/SHENZHEN.zh-CN.md) · [样区三图对照](docs/SHENZHEN.zh-CN.md#固定样区的三种时间尺度) · [教学 Notebook](examples/shenzhen_bay.ipynb) · [查看大图](assets/shenzhen-seven.zh-CN.png)
+**覆盖核查**　11 个工具提供了观测值、再分析数据或样本统计。下方按月列出 2025 年的 PlanetScope 选景数和 2021 年的激光雷达观测天数。PhenoCam 在 15.36 公里图幅内没有匹配站点。
 
-USGS Landsat、NASA OPERA 和 Black Marble。图中使用经处理的 Copernicus Sentinel 2017 至 2025 年数据与 Copernicus 气候变化服务信息。AlphaEarth Foundations 卫星嵌入数据由 Google 与 Google DeepMind 制作。[数据来源与使用条款](docs/SHENZHEN.zh-CN.md#署名)
+[12 项核对结果](docs/SHENZHEN.zh-CN.md) · [样区三图对照](docs/SHENZHEN.zh-CN.md#固定样区的三种时间尺度) · [七源教学 Notebook](examples/shenzhen_bay.ipynb) · [查看大图](assets/shenzhen-series.zh-CN.png)
+
+USGS Landsat、NASA OPERA、HLS、Black Marble 和激光雷达产品，Planet Labs 选景与 PhenoCam Network 站点目录。图中使用经处理的 Copernicus Sentinel 2017–2025 年数据与 Copernicus 气候变化服务信息。AlphaEarth Foundations 卫星嵌入数据由 Google 与 Google DeepMind 制作。[来源与署名](docs/SHENZHEN.zh-CN.md#署名)
 
 ## 选择数据工具
 
@@ -94,7 +96,7 @@ USGS Landsat、NASA OPERA 和 Black Marble。图中使用经处理的 Copernicus
   <a href="#脚本示例"><img src="https://img.shields.io/badge/xarray-355977" width="52" alt="xarray"></a>
 </p>
 
-本仓库同时维护系列导航和 **GRiTS-Resolver 0.4.0rc1**。读取器从已有的 S1、S2 目录和 Zarr 数组按窗口取数，保留轨道、场景身份、时间差和质量标志。其他数据使用各项目的读取工具。
+本仓库同时维护系列导航和 **GRiTS-Resolver 0.4.0rc2**。读取器从已有的 S1、S2 目录和 Zarr 数组按窗口取数，保留轨道、场景身份、时间差和质量标志。其他数据使用各项目的读取工具。
 
 [离线试用](#快速开始) · [读取雷达窗口](#脚本示例) · [S1 与 S2 对齐](docs/READING.zh-CN.md#虚拟立方体) · [AI Agent](#ai-agent)
 
@@ -127,7 +129,7 @@ USGS Landsat、NASA OPERA 和 Black Marble。图中使用经处理的 Copernicus
 
 ## 数据质量与时间序列
 
-S2、S1 和 AlphaEarth 取同一块 270 m 见方的样区，至少 80% 的像元合格时计算中位数。下方三条环境序列分别按[五日窗口](docs/SHENZHEN.zh-CN.md#环境背景)统计。
+S2、S1、HLS 和 AlphaEarth 在同一块 270 米见方的样区内统计，至少 80% 的像元合格时计算空间中位数。夜光、NO₂、地表温度和气温分别取月初[五日窗口](docs/SHENZHEN.zh-CN.md#环境背景)。
 
 - **逐景**　72 个光学日期中有 58 个合格。先用 SCL 过滤，再由校准后的 B08 和 B04 逐像元计算 NDVI。
 - **逐月**　108 个自然月中有 106 条升轨 TK11 月记录，其中 105 条合格。2024 年 7 月和 2025 年 6 月没有本地记录，2025 年 2 月有记录但合格像元为零。三处均断线。
@@ -146,7 +148,7 @@ python examples/series.py --find temperature
 python examples/series.py --demo --month 2025-12
 ```
 
-第一条命令找到 S3 和 ERA5。第二条使用**模拟观测**，保留有效的雷达 0 dB 读数，并将未通过筛选的地表温度标为 `null`。[改用本地观测](docs/SHENZHEN.zh-CN.md#运行案例)。
+第一条命令找到 S3 和 ERA5。第二条使用七类来源的**模拟观测**，保留有效的雷达 0 dB 读数，并将未通过筛选的地表温度标为 `null`。[改用本地观测](docs/SHENZHEN.zh-CN.md#运行案例)。
 
 使用 **S1 和 S2 读取器**时，在仓库根目录用独立的 Python 3.12 环境安装。安装依赖可能需要联网。
 
@@ -214,7 +216,9 @@ else:
 
 ## 文档与引用
 
+**[GRiTS 非商业软件许可 1.0](LICENSE)**　自有代码从本版（`0.4.0rc2`）起免费用于非商业科研、教学和个人项目。**禁止商用及有偿交付**，包括高校承接的有偿委托项目、企业内部商业运营和收费 API。旧版及第三方材料保留原有条款。 [适用范围](docs/LICENSING.zh-CN.md)
+
 - [读取指南](docs/READING.zh-CN.md) · [环境](environment.yml) · [版本记录](CHANGELOG.md)
 - [S1 与 S2 对齐](docs/S1_S2_ALIGNMENT_ZH.md) · [跨瓦片质量层](docs/CROSS_TILE_QUALITY_20261016_ZH.md) · [来源核验与迁移](docs/PROVENANCE_READING_ZH.md)
 - [软件引用](CITATION.cff) · [数据来源与署名](docs/SHENZHEN.zh-CN.md#署名)。引用时注明提交版本、数据集合、格网、轨道、日期和筛选规则。
-- 本仓库自有软件采用 [MIT 许可](LICENSE)。其他项目、依赖、数据及其衍生图件遵循各自的许可与署名要求。
+- 其他项目、依赖、数据及其衍生图件遵循各自的许可与署名要求。

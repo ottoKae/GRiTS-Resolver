@@ -1,12 +1,14 @@
-# 深圳湾同一地点的七类观测
+# 12 个 GRiTS 工具看深圳湾
 
 [系列总览](../README.zh-CN.md) · [English](SHENZHEN.md) · [教学 Notebook](../examples/shenzhen_bay.ipynb) · [读取指南](READING.zh-CN.md)
 
-[总览图](../assets/shenzhen-seven.zh-CN.png)从四期岸线影像开始。十字标记 MGRS 瓦片 `49QHE` 内 **270 米见方**的样区，中心为东经 113.971149°、北纬 22.527422°。样区内的像元、覆盖中心的较大格网和附近的气象格点各自代表不同的空间范围。每条序列都保留了原有单位和时间尺度。
+[总览图](../assets/shenzhen-series.zh-CN.png)从四期岸线影像开始，手机首图只保留首尾两期。十字标记 MGRS 瓦片 `49QHE` 内 **270 米见方**的样区，中心为东经 113.971149°、北纬 22.527422°。样区内的像元、覆盖中心的较大格网和附近的气象格点各自代表不同的空间范围。每条序列都保留了原有单位和时间尺度。
 
 ## 本地样本包含哪些观测
 
 表中统计来自本例选取的归档和单点查询。返回的记录可能未通过筛选，空档则表示没有记录可供判断。历史 Landsat 只选取部分年份，没有按月设定预期观测。
+
+### 七类基础数据
 
 | 来源与观测量 | 合格数 / 有记录数 | 空档 |
 | --- | ---: | --- |
@@ -18,9 +20,40 @@
 | [S3](https://github.com/ottoKae/S3-GRiTS) · 日间地表温度，°C | 41 / 90 个窗口 | 92 个窗口中有 2 个无记录 |
 | [ERA5](https://github.com/ottoKae/ERA5-GRiTS) · 2 米气温，°C | 108 / 108 个窗口 | 108 个窗口均有记录 |
 
-**哪些观测能放在一起看？** 2017 年 1 月至 2025 年 12 月，雷达和光学同时合格的有 55 个月，只有雷达合格的有 50 个月，只有光学合格的有 3 个月。加入三种环境数据，把时间范围收窄至 2018 年 5 月至 2025 年 12 月，**92 个月中有 25 个月**五类数据均合格。其中只有 **6 个月**的光学成像日期落在当月 1 至 5 日，即便这时各项观测的时刻也可能不同。年度嵌入和稀疏选取的 Landsat 均不计入这次按月匹配。
+**哪些观测能放在一起看？** 2017 年 1 月至 2025 年 12 月，S1 雷达和 S2 光学同时合格的有 55 个月，只有雷达合格的有 50 个月，只有光学合格的有 3 个月。加入 NTL、S3 和 ERA5，把时间范围收窄至 2018 年 5 月至 2025 年 12 月，**92 个月中有 25 个月**五类数据均合格。其中只有 **6 个月**的光学成像日期落在当月 1 至 5 日，即便这时各项观测的时刻也可能不同。年度嵌入和稀疏选取的 Landsat 均不计入这次按月匹配。
+
+### 增加的五项核查
+
+| 工具与本次覆盖范围 | 经核对的记录 | 如何读图 |
+| --- | --- | --- |
+| [HLS-GRiTS](https://github.com/ottoKae/HLS-GRiTS) · 同一 270 米样区 | 2017–2025 年 766 景中 241 景合格 | 108 个月均有候选，84 个月有合格 NDVI |
+| [S5P-GRiTS](https://github.com/ottoKae/S5P-GRiTS) · 样区中心所在格点 | 2018 年 7 月起，6,261 个候选资产中有 198 个有效 NO₂ 读数 | 90 个五日窗口中有 73 个可计算中位数 |
+| [PS-GRiTS](https://github.com/ottoKae/PS-GRiTS) · 同一 270 米样区 | 2025 年本地选取 23 景，覆盖 12 个月 | 柱高为当月已核验的选景数，不能据此推断重访频率 |
+| [LiDAR-GRiTS](https://github.com/ottoKae/LiDAR-GRiTS) · 15.36 公里图幅 | 2021 年 GEDI 有 11 个观测日，ATL08 有 5 个 | 格内数字为各月有记录的 UTC 天数。深色空格为 0 天 |
+| [PhenoCam-GRiTS](https://github.com/ottoKae/PhenoCam-GRiTS) · 同一图幅 | 2026-10-23 UTC 的目录快照含 1,087 个站点，图幅内 0 个 | 最近站点距样区中心约 666 公里，保留覆盖核查结果，不绘制异地绿度 |
+
+**怎样得到 89 个月？** 两种光学样本共同合格 53 个月，仅 S2 合格 5 个月，仅 HLS 合格 31 个月，另有 19 个月两者均无合格读数。HLS 也使用 Sentinel-2 影像，两行不能视作两次独立观测。图中共用 0–0.5 的 NDVI 刻度，未拼接、补值或跨传感器平均。若把 HLS 与 S5P 也纳入原来的五类月度匹配，2018 年 7 月至 2025 年 12 月有 **22 / 90 个月**七项均合格。同月只表示时间标签落在同一日历月。
+
+<details>
+<summary>复核五项补充数据的空间范围、样本和质量规则</summary>
+
+**HLS 光学序列。** 通过 Earth Engine 读取 NASA HLS v2.0 [L30](https://doi.org/10.5067/HLS/HLSL30.002) 和 [S30](https://doi.org/10.5067/HLS/HLSS30.002)，筛选 `T49QHE_` 开头的影像。沿用 EPSG:32649 上的 30 米原生格网，左上角为 (799980, 2500020)。从第 188 行、第 184 列取 9 × 9 个像元，行列从 0 起算。逐景读取红光 B4 及近红外 B5（L30）或 B8A（S30），使用平台返回的反射率，不重复缩放。
+
+剔除缺失值、Fmask 255、云、邻云和云影（第 1、2、3 位，最低位为 0）。要求红光和近红外均有限、非负且和大于 0。逐像元计算 `(近红外 − 红光) / (近红外 + 红光)`。有效像元至少 65 个才取空间中位数。L30 通过 79 / 228 景，S30 通过 162 / 538 景。每月对合格逐景中位数再取中位数，同日不同景分别计入。用 HLS-GRiTS 的 [掩膜](https://github.com/ottoKae/HLS-GRiTS/blob/main/src/hlsgrits/cloud_mask.py)和[指数](https://github.com/ottoKae/HLS-GRiTS/blob/main/src/hlsgrits/indices.py)复核，未套用其他案例的整景云量上限。
+
+**大气背景。** 在 [Sentinel-5P OFFL L3 NO₂](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_NO2) 中，按 UTC 资产起始时间取每月 1–5 日。按 S5P-GRiTS 的 0.01° 目标格网定位到 (113.975° E, 22.525° N)。取 `tropospheric_NO2_column_number_density` 未被掩膜且有限的读数，包括有效的零值和负值。按资产取窗口中位数，由 mol m⁻² 乘 10⁶ 换成 µmol m⁻²。采样间距不代表仪器足迹大小。候选资产可以仅有外包框相交，2025 年 12 月的 71 个候选中只有 1 个在此有效。
+
+**PlanetScope 选景。** Planet Labs 的 12 景 SR8 与 11 景 SR4 来自已有的本机选片。核验交付清单、文件摘要、实际日期和掩膜。把原生像元中心变换到样区坐标系，取落在边界内的像元，不对影像重采样。核对红光和近红外的有效覆盖及 [UDM2](https://docs.planet.com/data/imagery/udm/) 清晰标志，每景至少 80% 合格。柱图仅汇总当地归档中符合条件的选景数量，不提供影像、光谱值、逐景标识或资产链接。
+
+**激光雷达。** 按图幅外缘 `(799980, 2484660, 815340, 2500020)` 选取中心或代表点，西、南含边界，东、北不含。核对 LiDAR-GRiTS 的活动分区和唯一观测标识。2021 年有 12,875 个 [GEDI02_A V003](https://data.nasa.gov/dataset/gedi-l2a-elevation-and-height-metrics-data-global-footprint-level-v003) 足迹及 2,229 个 [ATL08 V007](https://nsidc.org/data/atl08/versions/7) 分段。前者有 4,718 个满足 `quality_flag=1` 且 `degrade_flag=0`，后者有 1,368 个具有有限的 `h_canopy`。观测日按全部命中记录去重，不能解读成合格冠层高度日。270 米样区内没有 GEDI 足迹中心，只有 2021-12-01 的 2 个 ATL08 分段。2006 年 [GLAH14 V034](https://nsidc.org/data/glah14/versions/34) 在图幅内没有记录。
+
+**物候相机。** 复核本地 [PhenoCam Network 站点目录](https://phenocam.nau.edu/api/cameras/)两页快照，以站名去重，按相机经纬度检查图幅。最近距离按 WGS84 椭球测地线计算。结论只适用于这份站点快照，未将图幅外的相机当作样区实测。
+
+</details>
 
 ## 运行案例
+
+下列命令与 Notebook 演示[七类基础数据](../assets/shenzhen-seven.zh-CN.png)的读取与同月匹配。上面的五项补充核查各有独立的归档或采样方法。
 
 在仓库根目录用 Python 3.12 运行。前两条命令只需标准库，全程离线，无需账户。[双语 Notebook](../examples/shenzhen_bay.ipynb) 演示如何比较时间覆盖，默认使用**模拟数据**。
 
@@ -167,4 +200,4 @@ The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and
 
 气温采用 [Copernicus Climate Change Service 的 ERA5 单层小时数据](https://doi.org/10.24381/cds.adbb2d47)，通过 [Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) 取样、换算和汇总。Contains modified Copernicus Climate Change Service information 2017–2025. Neither the European Commission nor ECMWF is responsible for any use that may be made of this information.
 
-本仓库自有软件使用 [MIT 许可](../LICENSE)。不同工具、数据和派生图件各自保留适用条款与署名要求。
+本仓库自有软件使用 [GRiTS 非商业软件许可 1.0](../LICENSE)。不同工具、数据和派生图件各自保留适用条款与署名要求。

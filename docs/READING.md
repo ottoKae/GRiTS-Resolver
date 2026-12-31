@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Shenzhen Bay](SHENZHEN.md) · [简体中文](READING.zh-CN.md)
 
-This guide covers **GRiTS-Resolver 0.4.0rc1**. Start with the [offline date example](../README.md#quick-start). The archive examples use a Greater Bay Area (GBA) sample. Substitute a tile, track, scene, window and dates from your own archive.
+This guide covers **GRiTS-Resolver 0.4.0rc2**. Start with the [offline date example](../README.md#quick-start). The archive examples use a Greater Bay Area (GBA) sample. Substitute a tile, track, scene, window and dates from your own archive.
 
 ## Installation and inputs
 
