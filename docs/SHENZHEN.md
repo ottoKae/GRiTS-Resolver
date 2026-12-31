@@ -1,12 +1,14 @@
-# Seven sources at Shenzhen Bay
+# Shenzhen Bay through 12 GRiTS tools
 
 [Series home](../README.md) · [简体中文](SHENZHEN.zh-CN.md) · [Notebook](../examples/shenzhen_bay.ipynb) · [Reader guide](READING.md)
 
-The [overview figure](../assets/shenzhen-seven.png) starts with four views of the coast. The cross locates a **270 m square** in MGRS `49QHE`, centred at 113.971149° E, 22.527422° N. A fixed patch, a grid cell containing its centre and a nearby weather node answer different questions. Each series keeps its own units and clock.
+The [overview figure](../assets/shenzhen-series.png) starts with four views of the coast. The mobile layout shows the first and last views. The cross locates a **270 m square** in MGRS `49QHE`, centred at 113.971149° E, 22.527422° N. A fixed patch, a grid cell containing its centre and a nearby weather node answer different questions. Each series keeps its own units and clock.
 
 ## What the local sample contains
 
 The counts below come from the archived scenes and point queries for this example. A returned record can fail screening. An empty slot has no record to screen. The historical Landsat selection has no expected monthly calendar.
+
+### The seven core sources
 
 | Source and quantity | Accepted / returned | Empty slots |
 | --- | ---: | --- |
@@ -18,9 +20,40 @@ The counts below come from the archived scenes and point queries for this exampl
 | [S3](https://github.com/ottoKae/S3-GRiTS) · daytime land surface temperature in °C | 41 / 90 windows | 2 of 92 windows |
 | [ERA5](https://github.com/ottoKae/ERA5-GRiTS) · 2 m air temperature in °C | 108 / 108 windows | 0 of 108 windows |
 
-**What coincides?** From January 2017 to December 2025, both radar and optical data passed in 55 months. Radar alone passed in 50, optical alone in three. Add the three environmental series and restrict the calendar to May 2018 through December 2025. All five passed in **25 of 92 months**. In only **six** of those months did the selected optical image fall within days 1–5. Even then the times can differ. Keep annual features and irregular Landsat scenes out of this monthly intersection.
+**What coincides?** From January 2017 to December 2025, S1 radar and S2 optical data both passed in 55 months. Radar alone passed in 50, optical alone in three. Add NTL, S3 and ERA5 and restrict the calendar to May 2018 through December 2025. All five passed in **25 of 92 months**. In only **six** of those months did the selected optical image fall within days 1–5. Even then the times can differ. Keep annual features and irregular Landsat scenes out of this monthly intersection.
+
+### Five additional checks
+
+| Tool and spatial support | Records checked | Reading the figure |
+| --- | --- | --- |
+| [HLS-GRiTS](https://github.com/ottoKae/HLS-GRiTS) · same 270 m square | 241 of 766 scenes passed in 2017–2025 | Candidates in all 108 months, usable NDVI in 84 |
+| [S5P-GRiTS](https://github.com/ottoKae/S5P-GRiTS) · cell containing the centre | 198 valid NO₂ readings among 6,261 candidate assets from July 2018 | 73 of 90 five-day windows yielded a median |
+| [PS-GRiTS](https://github.com/ottoKae/PS-GRiTS) · same 270 m square | 23 local scenes selected across all 12 months of 2025 | Bars show the number of verified selections per month. Revisit frequency cannot be inferred |
+| [LiDAR-GRiTS](https://github.com/ottoKae/LiDAR-GRiTS) · 15.36 km square | 11 days with GEDI and 5 with ATL08 in 2021 | Each cell counts UTC dates with records that month. Empty dark cells mean zero dates |
+| [PhenoCam-GRiTS](https://github.com/ottoKae/PhenoCam-GRiTS) · same map extent | None of the 1,087 camera sites in the 2026-10-23 snapshot lay inside | The nearest was about 666 km from the sample centre. No off-site greenness curve is shown |
+
+**Why 89 months?** Both optical samples passed in 53 months, S2 alone in 5 and HLS alone in 31. Neither passed in 19 months. HLS also uses Sentinel-2 scenes, so the rows can share input observations. Both use a 0–0.5 NDVI scale. The series stay separate, with no interpolation or cross-sensor averaging. Adding HLS and S5P to the five monthly sources above gives **22 of 90 months** with all seven passing from July 2018 through December 2025. A common month does not establish simultaneous acquisition.
+
+<details>
+<summary>Recheck the spatial windows, time labels and quality rules</summary>
+
+**HLS reflectance.** Query NASA HLS v2.0 [L30](https://doi.org/10.5067/HLS/HLSL30.002) and [S30](https://doi.org/10.5067/HLS/HLSS30.002) through Earth Engine for identifiers starting with `T49QHE_`. Use the native 30 m grid in EPSG:32649, with the top left corner at (799980, 2500020). Read 9 × 9 cells from zero-based row 188, column 184. Use the returned red B4 and NIR B5 (L30) or B8A (S30) reflectances without rescaling.
+
+Exclude missing values, Fmask 255 and pixels with the cloud, adjacent cloud or shadow bits set (bits 1, 2 and 3, counting from 0). Require finite, nonnegative red and NIR and a positive sum. Compute `(NIR − red) / (NIR + red)` per pixel. Take the spatial median only when at least 65 cells pass. L30 contributed 79 of 228 scenes and S30 contributed 162 of 538. Plot the median of accepted scene medians each month, counting distinct scenes separately even on the same day. Rechecked with the HLS-GRiTS [mask](https://github.com/ottoKae/HLS-GRiTS/blob/main/src/hlsgrits/cloud_mask.py) and [index](https://github.com/ottoKae/HLS-GRiTS/blob/main/src/hlsgrits/indices.py) functions. This example uses no scene-wide cloud limit.
+
+**Atmospheric context.** Filter [Sentinel-5P OFFL L3 NO₂](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_NO2) by UTC asset start time on days 1–5 of each month. Locate (113.975° E, 22.525° N) on the S5P-GRiTS 0.01° target grid. Take the median of finite, unmasked `tropospheric_NO2_column_number_density` readings across assets in each window, keeping valid zeros and negative values. Multiply mol m⁻² by 10⁶ for µmol m⁻². The grid spacing does not describe the instrument footprint. An asset bounding box can intersect without a valid retrieval. Only 1 of 71 candidates had a value here in December 2025.
+
+**PlanetScope selections.** The local Planet Labs selection comprises 12 SR8 and 11 SR4 scenes. Check delivery manifests, file digests, acquisition dates and quality masks. Transform native pixel centres into the sample CRS, select centres inside the square and keep image values on their native grids. Verify red and NIR coverage with the [UDM2](https://docs.planet.com/data/imagery/udm/) clear flag and require at least 80% usable pixels per scene. The bars summarize the selected local archive. Imagery, reflectances, individual identifiers and asset links stay private.
+
+**Laser observations.** Use the map edges `(799980, 2484660, 815340, 2500020)` in EPSG:32649 with west and south inclusive, east and north exclusive. Check active LiDAR-GRiTS partitions and unique observation IDs. In 2021 the view contained 12,875 [GEDI02_A V003](https://data.nasa.gov/dataset/gedi-l2a-elevation-and-height-metrics-data-global-footprint-level-v003) footprint centres and 2,229 [ATL08 V007](https://nsidc.org/data/atl08/versions/7) segment locations. Of those, 4,718 GEDI shots met `quality_flag=1` and `degrade_flag=0`, and 1,368 ATL08 segments had finite `h_canopy`. Count distinct observation days before height screening. Inside the 270 m square there were no GEDI centres and only 2 ATL08 segments, both on 2021-12-01. The 2006 [GLAH14 V034](https://nsidc.org/data/glah14/versions/34) archive had no observations in the map extent.
+
+**Camera inventory.** Reconcile both cached pages of the [PhenoCam Network camera list](https://phenocam.nau.edu/api/cameras/) by site name. Test each camera location against the view and use WGS84 ellipsoidal distance to the sample centre. This coverage check applies to that inventory snapshot only.
+
+</details>
 
 ## Run the example
+
+The commands and notebook below cover the [seven core sources](../assets/shenzhen-seven.png) and their calendar overlap. The five additional checks above use separate archive or sampling procedures.
 
 Start in a repository checkout with Python 3.12. The first two commands use the standard library, stay offline and need no accounts. The [bilingual notebook](../examples/shenzhen_bay.ipynb) also shows how to compare calendars. Its default values are **synthetic**.
 
@@ -167,4 +200,4 @@ Historical images courtesy of the USGS. [Landsat Collection 2](https://www.usgs.
 
 Air temperature from [Copernicus Climate Change Service ERA5 hourly data on single levels](https://doi.org/10.24381/cds.adbb2d47), sampled via [Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY), converted and aggregated. Contains modified Copernicus Climate Change Service information 2017–2025. Neither the European Commission nor ECMWF is responsible for any use that may be made of this information.
 
-[MIT](../LICENSE) covers software authored in this repository. Other tools, data and derived imagery retain their applicable terms and attribution requirements.
+[GRiTS Noncommercial Software License 1.0](../LICENSE) covers software authored in this repository. Other tools, data and derived imagery retain their applicable terms and attribution requirements.

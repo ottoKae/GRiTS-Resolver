@@ -1,6 +1,6 @@
 # S1/S2 读取与对齐
 
-本指南对应 GRiTS-Resolver 0.4.0rc1。契约测试使用 S1-GRiTS 4.0.0
+本指南对应 GRiTS-Resolver 0.4.0rc2。契约测试使用 S1-GRiTS 4.0.0
 （`b645ebe`）与 S2-GRiTS 0.2.0（`41f904c`）；完整提交号见 CI workflow。
 Python 使用 3.12。Resolver 只读已完成的档案，不写回像元，不触发下载。
 

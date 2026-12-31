@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "grits-resolver"
-version = "0.4.0rc1"
+version = "0.4.0rc2"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-GRiTS-Noncommercial-1.0"
 license-files = ["LICENSE"]
 description = "Lazy S1-GRiTS and S2-GRiTS virtual cube resolver"
 requires-python = ">=3.12,<3.13"

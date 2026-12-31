@@ -2,10 +2,11 @@ cff-version: 1.2.0
 message: "Cite the software commit you used and credit the data providers separately."
 title: "GRiTS-Resolver and the GRiTS Data Cubes guide"
 type: software
+version: "0.4.0rc2"
 authors:
   - name: "ottoKae"
 repository-code: "https://github.com/ottoKae/GRiTS-Resolver"
-license: MIT
+license-url: "https://github.com/ottoKae/GRiTS-Resolver/blob/main/LICENSE"
 keywords:
   - Earth observation
   - gridded time series

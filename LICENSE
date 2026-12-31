@@ -1,3 +1,117 @@
+GRiTS Noncommercial Software License 1.0
+License identifier: LicenseRef-GRiTS-Noncommercial-1.0
+
+1. Scope
+
+Each copyright holder offering software under this license ("Licensor")
+offers the following rights in the portions that holder may license
+("Software"). This license applies to the copy or version that carries it.
+It leaves intact any rights already granted under an earlier license or a
+separate agreement. Retain the terms that accompanied earlier copies.
+
+Separately licensed contributions, dependencies, bundled material, data,
+images, publications and services keep their own terms. Nothing here
+changes those terms, transfers ownership, or limits a right or exception
+available to you independently under applicable law.
+
+2. Grant
+
+Subject to all the conditions below, each Licensor grants you a worldwide,
+nonexclusive, royalty-free license for the term of copyright to use, run,
+study, reproduce, modify and distribute the Software in source or compiled
+form for the purposes in section 3. These conditions apply to any use of the
+Software, including its use within a modified version, automated workflow,
+hosted service or larger system. Exercising a right that requires this
+license signifies acceptance of these conditions.
+
+3. Permitted purposes
+
+You may use the Software for personal study and noncommercial personal
+projects, independent noncommercial research, reproducibility, peer review
+and noncommercial teaching. You may publish and share the resulting
+research, subject to the rights in the underlying material.
+
+Ordinary salaries, scholarships, tuition, grants and institutional support
+do not by themselves make a use commercial. Sponsored research is permitted
+when the work is independent, the researchers remain free to publish and
+the sponsor receives no commissioned service, preferential commercial
+access or exclusive result in exchange. Routine grant reporting and
+ordinary scholarly publication are permitted under these conditions.
+
+4. Commercial use and paid delivery are prohibited
+
+Except for the ordinary academic support described in section 3, you may
+not use the Software for commercial advantage or monetary compensation.
+In particular, you may not:
+
+(a) use it to operate a business, support commercial decisions, develop or
+    evaluate a commercial product, or provide a commercial service, even
+    internally or without a separate charge for the Software,
+
+(b) use it to produce, process, validate or deliver work for a paying
+    customer or to fulfill a paid commission, contract or subcontract,
+    including a data cube, dataset, map, model, analysis, monitoring
+    service, report, software integration or other deliverable, or
+
+(c) sell, rent or provide paid access to the Software, its functionality
+    or a service using it, including a hosted platform, API or AI agent.
+
+These prohibitions apply to direct and indirect compensation, including
+payment in kind, fees bundled with other services and work through an
+intermediary. They apply regardless of who receives payment, whether a
+copy of the Software is delivered, and whether the user is an individual,
+company, university, research institute, nonprofit or public agency.
+Section 3's allowance for ordinary academic support does not authorize
+paid client work. This license grants no right to commercial trials.
+
+5. Sharing the Software
+
+You may share copies, including modified copies, without charge only for
+the purposes in section 3. Include this license, preserve copyright,
+attribution and third-party notices, and identify your modifications and
+their dates. Keep the covered portions under this license. Do not offer
+recipients broader rights in those portions than you received. Each
+recipient receives the grant directly from the applicable Licensors.
+
+6. Results and reserved rights
+
+The Licensors claim no ownership of your independent results under this
+license. The restrictions in section 4 govern the purpose for which you
+use the Software, including the creation of a paid deliverable. They do
+not impose this license on independent outputs, on third-party datasets,
+or on other software merely used alongside the Software. Any Software
+included in an output remains subject to this license. No trademark or
+patent rights are granted by this license. All other rights are reserved.
+
+7. Termination
+
+Your rights under this license end automatically if you breach its terms.
+You must stop the activities that relied on this license. Termination does
+not affect the rights of compliant recipients of copies already distributed.
+
+8. Disclaimer and limitation of liability
+
+To the maximum extent permitted by law, the Software is supplied "as is",
+without warranties of any kind, including merchantability, fitness for a
+particular purpose, accuracy and noninfringement. To the same extent, the
+Licensors are not liable for any claims, damages or other liability arising
+from the Software or its use, whether in contract, tort or otherwise.
+
+------------------------------------------------------------------------
+
+GRiTS-Resolver  |  Source version 0.4.0rc2
+Copyright is retained by the respective authors and rights holders.
+This version applies the terms above to the project code the Licensors
+are entitled to license. See the distribution history below for scope.
+
+Previous source revision
+cdced771210fb402711acfcb6ff10c45dfe2f69d
+Previous root license: MIT
+Earlier copies keep their original terms.
+
+The following notice preserves the MIT terms for prior MIT material.
+It offers no alternative license for the newly licensed project code.
+
 MIT License
 
 Copyright (c) 2026 ottoKae

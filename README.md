@@ -7,7 +7,7 @@
 </p>
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong>English</strong></p>
 
-<p align="center"><a href="#shenzhen-bay-time-series">Shenzhen Bay</a> · <a href="#choose-a-data-tool">12 tools</a> · <a href="#quick-start">Quick start</a> · <a href="docs/specification/README.md">Specification</a></p>
+<p align="center"><a href="#shenzhen-bay-time-series">Shenzhen Bay</a> · <a href="#choose-a-data-tool">12 tools</a> · <a href="#quick-start">Quick start</a> · <a href="docs/specification/README.md">Specification</a> · <a href="docs/LICENSING.md">Noncommercial use</a></p>
 
 ---
 
@@ -16,22 +16,24 @@
 
 ## Shenzhen Bay time series
 
-**One location, seven sources.** Landsat shows the shoreline on selected dates from 1973 to 2025. Six more series follow the marked location during 2017–2025.
+**Shenzhen Bay through 12 tools.** Landsat shows the coastline on selected dates from 1973 to 2025. Follow the crosshair through 108 months in 2017–2025. The S2 sample yielded NDVI in 58 months. HLS added 31 more, bringing the total to **89 months** with at least one usable reading.
 
 <p align="center">
-  <a href="assets/shenzhen-seven.png">
+  <a href="assets/shenzhen-series.png">
     <picture>
-      <source media="(max-width: 600px)" srcset="assets/shenzhen-seven-mobile.png">
-      <img src="assets/shenzhen-seven.png" width="100%" alt="Shenzhen Bay. Landsat views above six separate series. Usable samples include 58 optical dates, 105 radar months, nine annual embeddings, 84 nighttime light windows, 41 surface temperature windows and 108 air temperature windows.">
+      <source media="(max-width: 600px)" srcset="assets/shenzhen-series-mobile.png">
+      <img src="assets/shenzhen-series.png" width="100%" alt="Landsat views of Shenzhen Bay and eight time series. S2 and HLS together cover 89 months. Below are 23 PlanetScope selections, GEDI and ATL08 observation days, and a PhenoCam check with no station in the view.">
     </picture>
   </a>
 </p>
 
-**Legend**　The cross marks a 270 m square. S2, S1 and AlphaEarth share its edges. The last three rows sample the surrounding grid cells on days 1–5 of each month. A cross below a plot marks a rejected sample. An open circle marks a month with no local record.
+**Legend**　The crosshair marks a 270 m square. The NDVI rows share a scale. They are summarized separately because HLS also uses Sentinel-2 imagery. The last four rows sample days 1–5 of each month on their respective grids. A cross below a plot marks a rejected sample. An open circle marks a month with no record.
 
-[Seven-source results](docs/SHENZHEN.md) · [Three maps of the same patch](docs/SHENZHEN.md#inside-the-270-m-square) · [Run the notebook](examples/shenzhen_bay.ipynb) · [Full size](assets/shenzhen-seven.png)
+**Coverage**　Eleven tools contributed observations, reanalysis data or sample counts. The lower panels count selected PlanetScope scenes in 2025 and days with laser observations in 2021 by month. The PhenoCam inventory has no station inside the 15.36 km square.
 
-USGS Landsat. Contains modified Copernicus Sentinel data 2017–2025 and modified Copernicus Climate Change Service information 2017–2025. NASA OPERA and Black Marble. The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. [Sources and terms](docs/SHENZHEN.md#credits)
+[All 12 checks](docs/SHENZHEN.md) · [Three maps of the patch](docs/SHENZHEN.md#inside-the-270-m-square) · [Seven-source notebook](examples/shenzhen_bay.ipynb) · [Full size](assets/shenzhen-series.png)
+
+USGS Landsat. NASA OPERA, HLS, Black Marble and lidar products. Planet Labs scene selection and PhenoCam Network sites. Contains modified Copernicus Sentinel data 2017–2025 and modified Copernicus Climate Change Service information 2017–2025. The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. [Sources and credits](docs/SHENZHEN.md#credits)
 
 ## Choose a data tool
 
@@ -94,7 +96,7 @@ Each of the 12 tools works on its own. Choose a variable, time scale and spatial
   <a href="#usage-examples"><img src="https://img.shields.io/badge/xarray-355977" width="52" alt="xarray"></a>
 </p>
 
-This repository hosts the series guide and **GRiTS-Resolver 0.4.0rc1**. The Python package reads windows from compatible S1 and S2 catalogs and Zarr stores, preserving tracks, scene identities, time offsets and quality flags. Other products use their own readers.
+This repository hosts the series guide and **GRiTS-Resolver 0.4.0rc2**. The Python package reads windows from compatible S1 and S2 catalogs and Zarr stores, preserving tracks, scene identities, time offsets and quality flags. Other products use their own readers.
 
 [Try offline](#quick-start) · [Radar window](#usage-examples) · [Align S1 and S2](docs/READING.md#virtual-reads) · [AI Agent](#ai-agent)
 
@@ -127,7 +129,7 @@ For a pixel-by-pixel comparison on a single grid, select an S1 track as the targ
 
 ## Data quality and time series
 
-The S2, S1 and AlphaEarth series summarize the same 270 m square. Each point is a median over at least 80% of its cells. The three environmental series use separate [five-day windows](docs/SHENZHEN.md#environmental-context).
+S2, S1, HLS and AlphaEarth use the same 270 m square and require at least 80% valid cells for each spatial median. Night lights, NO₂, land surface temperature and air temperature use [five-day windows](docs/SHENZHEN.md#environmental-context).
 
 - **By scene**　58 of 72 optical dates passed. Screen with SCL and compute per-pixel NDVI from calibrated B08 and B04.
 - **By month**　Of 108 calendar months, 106 have ascending TK11 records and 105 passed. July 2024 and June 2025 have no local records. February 2025 has a record with zero valid cells. The lines break at all three gaps.
@@ -148,7 +150,7 @@ python examples/series.py --find temperature
 python examples/series.py --demo --month 2025-12
 ```
 
-The first command finds S3 and ERA5. The second uses **synthetic** observations. It retains zero radar backscatter in dB and reports a rejected surface temperature as `null`. [Use your own local exports](docs/SHENZHEN.md#run-the-example).
+The first command finds S3 and ERA5. The second uses **synthetic observations for seven sources**. It retains zero radar backscatter in dB and reports a rejected surface temperature as `null`. [Use your own local exports](docs/SHENZHEN.md#run-the-example).
 
 For the **S1 and S2 reader**, install the package in a fresh Python 3.12 environment at the repository root. Installation may fetch dependencies.
 
@@ -216,7 +218,9 @@ For direct radar access, specify the footprint.
 
 ## Documentation and citation
 
+**[GRiTS Noncommercial Software License 1.0](LICENSE)**　Starting with `0.4.0rc2`, project-owned code is free for noncommercial research, teaching and personal projects. **Commercial use and paid delivery are prohibited**, including paid client work by universities, internal business use and paid APIs. Earlier versions and third-party materials retain their original terms. [Scope and examples](docs/LICENSING.md)
+
 - [Reading guide](docs/READING.md) · [Environment](environment.yml) · [Changelog](CHANGELOG.md)
 - Technical notes in Chinese cover [scene alignment](docs/S1_S2_ALIGNMENT_ZH.md), [cross-tile quality](docs/CROSS_TILE_QUALITY_20261016_ZH.md) and [provenance and relocation](docs/PROVENANCE_READING_ZH.md).
 - [Software citation](CITATION.cff) · [Data credits](docs/SHENZHEN.md#credits). Record the commit, collections, grid, track, dates and quality criteria.
-- [MIT](LICENSE) covers the software authored in this repository. Other tools, dependencies, datasets and derived imagery retain their own terms and attribution requirements.
+- Other tools, dependencies, datasets and derived imagery retain their own terms and attribution requirements.
